@@ -21,7 +21,7 @@ Devices preserve legacy `None` auto-selection and also accept explicit `auto`,
 `cpu`, `cuda`, and `cuda:N`; an explicitly requested accelerator that is
 unavailable must raise, never downgrade silently. `auto` means CUDA-else-CPU.
 `device="mps"` raises a clear `ValueError` -- MLX/Apple Silicon (MPS) support
-was removed org-wide (2026-09-14, see brain/decisions.md); this package has no
+was removed org-wide (2026-09-14); this package has no
 non-CUDA accelerator path. Sessions may
 release and reload models, but closed sessions are terminal. `cache_info()` and
 loading share the download resolver, which reads package-owned checkpoints TOML.
@@ -83,9 +83,11 @@ Bundle").
   in one place. This used to sit behind a `backends/` package (a
   `SeparationBackend` seam + `TorchBackend` + `ChunkingPlan`) that dispatched
   between Torch and an MLX backend by name; both the MLX backend and that
-  now-single-implementation seam were removed org-wide (2026-09-14, see
-  brain/decisions.md) -- `run_folder()` is torch-only again, matching its
-  pre-seam shape (see git history around `870c64c`) plus the manifest/
+  now-single-implementation seam were removed org-wide on 2026-09-14.
+  The experimental framework/device surface was removed before release, so no
+  compatibility shim was needed; independent checkpoint/downloader and config
+  fixes were retained. `run_folder()` is torch-only again, matching its
+  pre-seam shape (see Git history around `870c64c`) plus the manifest/
   `output_format` features added since.
 - `src/bs_roformer/clean_api.py` -- `BSRoformerSession`, the public Python
   facade README leans on: explicit session lifecycle, lazy loading, and a thin
