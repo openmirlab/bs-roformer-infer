@@ -366,6 +366,11 @@ bs-roformer-download --model roformer-model-bs-roformer-sw-by-jarredou --output-
 
 ## Development
 
+Maintainer working records resolve through the machine-local Shape workspace
+registry. Resolve this checkout and read its connected project before continuing
+planned work; package behavior and verification remain documented here and in
+[CLAUDE.md](CLAUDE.md).
+
 ```bash
 # Clone repository
 git clone https://github.com/openmirlab/bs-roformer-infer.git

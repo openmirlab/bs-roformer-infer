@@ -33,7 +33,8 @@
 - Experimental MLX (Apple Silicon) backend and MPS device support were removed
   before release (org decision 2026-09-14: MLX/MPS out of scope for
   openmirlab). This package is Torch/CUDA/CPU only; `device="mps"` now raises
-  `ValueError`. See `brain/decisions.md` for the full record.
+  `ValueError`. See the [historical decision record](https://github.com/openmirlab/bs-roformer-infer/blob/e3ad851fb24333ae36ae4bfd5ec327dbbf764bea/brain/decisions.md)
+  for the full record.
 - The now-single-implementation `backends/` package (its `SeparationBackend`
   seam, `TorchBackend`, and `ChunkingPlan`) is gone too -- it existed only to
   make Torch and MLX interchangeable. `run_folder()` owns the chunked Torch
