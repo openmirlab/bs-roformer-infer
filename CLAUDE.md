@@ -220,3 +220,17 @@ This package is inference-only. Its clean facade provides an explicit lifecycle 
 ## Distribution policy (2026-10-05)
 
 Install the current source from `https://github.com/openmirlab/bs-roformer-infer`. GitHub release workflows verify and build distributions but do not upload to PyPI. Existing PyPI versions, where any exist, are historical snapshots. Update installation examples to use Git when changing this package.
+
+## Memory changes (2026-12-18, issue 11)
+
+- `demix_track` keeps whole-track tensors on the CPU. The weighted product is still
+  computed on the device, and fp32 addition and division are IEEE-exact on either
+  device, so outputs are unchanged. Verified with `pytest -m realweights` (bit-exact)
+  and a whole-song comparison of all six SW stems against the previous main, on
+  5- and 30-minute inputs (identical SHA-256 digests).
+- `prepare_model_for_inference` freezes parameters and, on CUDA, stores `nn.Linear`
+  weights in fp16. Families with fp32-only regions are excluded by module name
+  (`_FP16_STORAGE_EXCLUDED_MODULES`); `tests/test_prepare_model.py` covers both paths.
+- Known pre-existing failure, unrelated to this change: `leap-xe-vocals-by-pcunwa`
+  (chunk_size 881559) raises a size mismatch in `demix_track` on main as well.
+

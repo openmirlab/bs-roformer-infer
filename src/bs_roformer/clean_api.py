@@ -103,7 +103,7 @@ class BSRoformerSession:
         from argparse import Namespace
 
         from .inference import _select_device
-        from .utils import get_model_from_config, load_checkpoint_state
+        from .utils import get_model_from_config, load_checkpoint_state, prepare_model_for_inference
 
         self._model = get_model_from_config(
             "bs_roformer",
@@ -113,7 +113,7 @@ class BSRoformerSession:
         self._verify_checkpoint_hash()
         self._model.load_state_dict(load_checkpoint_state(self.model_path, map_location="cpu"))
         target = _select_device(Namespace(device=self.device))
-        self._model = self._model.to(target).eval()
+        self._model = prepare_model_for_inference(self._model.to(target), target)
         self.device = target
 
     def infer(self, input_folder, *, store_dir="outputs", verbose=False, output_format="wav_float32"):

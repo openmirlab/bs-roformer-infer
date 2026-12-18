@@ -21,7 +21,7 @@ registry metadata. `output_format` controls the written subtype/suffix
 `"wav_float32"` everywhere in this package so existing callers keep today's
 behavior unless they opt in.
 
-Reads: .utils (demix_track, get_model_from_config, load_checkpoint_state),
+Reads: .utils (demix_track, get_model_from_config, load_checkpoint_state, prepare_model_for_inference),
 .download (ensure_model_assets), .checkpoints (checkpoint_metadata),
 .model_registry (DEFAULT_MODEL), yaml, ml_collections, torch
 """
@@ -46,7 +46,7 @@ from tqdm import tqdm
 from .checkpoints import checkpoint_metadata
 from .download import ensure_model_assets
 from .model_registry import DEFAULT_MODEL
-from .utils import demix_track, get_model_from_config, load_checkpoint_state
+from .utils import demix_track, get_model_from_config, load_checkpoint_state, prepare_model_for_inference
 
 
 class SafeLoaderWithTuple(yaml.SafeLoader):
@@ -288,9 +288,10 @@ def proc_folder(args) -> OutputManifest:
     if args.device_ids:
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA is required for --device_ids usage")
-        model = nn.DataParallel(model, device_ids=args.device_ids).to(device)
+        model = nn.DataParallel(prepare_model_for_inference(model.to(device), device),
+                                device_ids=args.device_ids).to(device)
     else:
-        model = model.to(device)
+        model = prepare_model_for_inference(model.to(device), device)
 
     return run_folder(
         model, args, config, device, verbose=False,
