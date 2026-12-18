@@ -647,7 +647,10 @@ class BSRoformer(Module):
             # whether to dc filter
             stft_repr = stft_repr.index_fill(1, tensor(0, device = device), 0.)
 
-        recon_audio = torch.istft(stft_repr, **self.stft_kwargs, window = stft_window, return_complex = False)
+        # length= matches current upstream (ZFTurbo MSST): without it a chunk_size that is not a
+        # multiple of the hop (e.g. leap-xe's 881559) comes back shorter than its input.
+        recon_audio = torch.istft(stft_repr, **self.stft_kwargs, window = stft_window, return_complex = False,
+                                  length = raw_audio.shape[-1])
 
         recon_audio = rearrange(recon_audio, '(b n s) t -> b n s t', s = self.audio_channels, n = num_stems)
 
