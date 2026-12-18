@@ -19,6 +19,11 @@
 
 ### Changed
 
+- Transformer rows run in verified groups on CUDA (`VERIFIED_ROW_GROUPS`, keyed by
+  input shape and measured bit-identical on RTX 4090 / torch 2.9.1+cu128). SW peak
+  GPU memory falls from 2.15 to 1.28 GB and a 270 s song from 12.1 to 9.6 s;
+  leap-xe from 3.94 to 1.72 GB and 20.5 to 14.3 s. Unlisted shapes are unchanged.
+
 - GPU memory no longer grows with input length: `demix_track` keeps the mixture,
   the accumulated outputs and a single 1-D weight sum on the CPU, sending only the
   current chunk to the GPU. Peak GPU memory for the default SW model fell from

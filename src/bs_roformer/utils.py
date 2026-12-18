@@ -85,8 +85,41 @@ def get_windowing_array(window_size, fade_size, device):
 _FP16_STORAGE_EXCLUDED_MODULES = ("fno", "hyperace", "hyperace_v1", "large_inst", "siamese")
 
 
+# Row groups per Transformer input shape (rows, sequence, dim). Rows of a Transformer call are
+# independent (attention and feed-forward never mix them), so running them in groups is exact
+# math; whether it is also bit-exact depends on the kernels chosen for each group shape, so only
+# counts measured to give identical outputs are listed. Measured on RTX 4090, torch 2.9.1+cu128
+# (issue 11); other stacks run the same arithmetic but were not compared bit for bit.
+# Unlisted shapes run ungrouped, exactly as before.
+VERIFIED_ROW_GROUPS = {
+    (62, 1151, 256): 3,   # SW default, time transformer
+    (1151, 62, 256): 9,   # SW default, frequency transformer
+    (90, 1722, 256): 12,  # leap-xe vocals, time transformer
+    (1722, 90, 256): 11,  # leap-xe vocals, frequency transformer
+}
+
+
+def _row_grouped(transformer):
+    """Instance forward for a Transformer that runs verified shapes in row groups."""
+    original = transformer.forward
+
+    def forward(x, value_residual=None):
+        groups = VERIFIED_ROW_GROUPS.get(tuple(x.shape))
+        if not groups:
+            return original(x, value_residual=value_residual)
+        outs, firsts = [], []
+        for rows in torch.arange(x.shape[0]).chunk(groups):
+            a, b = int(rows[0]), int(rows[-1]) + 1
+            vr = None if value_residual is None else value_residual[a:b]
+            out, first = original(x[a:b], value_residual=vr)
+            outs.append(out)
+            firsts.append(first)
+        return torch.cat(outs), (None if firsts[0] is None else torch.cat(firsts))
+    return forward
+
+
 def prepare_model_for_inference(model, device):
-    """Eval mode, frozen parameters and, on CUDA, fp16 storage for Linear weights.
+    """Eval mode, frozen parameters and, on CUDA, verified row groups and fp16 Linear storage.
 
     demix_track runs the model under CUDA fp16 autocast, which casts every Linear weight
     to fp16 before use anyway; storing them in fp16 gives identical results with half the
@@ -96,6 +129,7 @@ def prepare_model_for_inference(model, device):
     model.eval().requires_grad_(False)
     if torch.device(device).type != "cuda":
         return model
+    _apply_row_groups(model)
     families = {type(m).__module__.rsplit(".", 1)[-1] for m in model.modules()}
     if families & set(_FP16_STORAGE_EXCLUDED_MODULES):
         return model
@@ -103,6 +137,13 @@ def prepare_model_for_inference(model, device):
         if isinstance(module, nn.Linear):
             module.to(torch.float16)
     return model
+
+
+def _apply_row_groups(model):
+    from .bs_roformer import Transformer
+    for module in model.modules():
+        if isinstance(module, Transformer) and "forward" not in module.__dict__:
+            module.forward = _row_grouped(module)
 
 
 def demix_track(config, model, mix, device, first_chunk_time=None):

@@ -150,10 +150,22 @@ Measured with the default SW model on an RTX 4090 (torch 2.9.1+cu128):
 | 5 minutes | 4.29 GB | 2.15 GB |
 | 30 minutes | 13.26 GB | 2.15 GB |
 
-Processing time is unchanged. Host RAM still grows with length, because the
-separated stems are returned in memory: about 11.7 GB at 30 minutes for six
-stems, roughly 1 GB more than before. Model families with deliberately fp32
-regions (FNO, HyperACE, Large-Inst, Siamese) keep fp32 weights.
+Host RAM still grows with length, because the separated stems are returned in
+memory: about 11.7 GB at 30 minutes for six stems. Model families with
+deliberately fp32 regions (FNO, HyperACE, Large-Inst, Siamese) keep fp32 weights.
+
+Inside each chunk, the time and frequency transformers process rows that never
+interact (one band, or one frame, per row). For input shapes listed in
+`VERIFIED_ROW_GROUPS`, those rows run in smaller groups. That lowers the peak
+and, on the tested GPU, is also faster. A shape is listed only after measuring
+that its group count gives bit-identical results; unlisted shapes run as
+before. Measured on a 270-second song (RTX 4090, torch 2.9.1+cu128), median of
+three interleaved runs:
+
+| Model | Peak GPU memory | Time |
+|---|---:|---:|
+| SW (default) | 2.15 → 1.28 GB | 12.1 → 9.6 s |
+| leap-xe vocals | 3.94 → 1.72 GB | 20.5 → 14.3 s |
 
 ## Lifecycle
 
