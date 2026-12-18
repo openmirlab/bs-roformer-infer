@@ -15,6 +15,12 @@
   carry no stated licence and the author's README prohibits commercial use.
   Output is bit-identical to the author's reference implementation on CPU fp32,
   CUDA fp32 and CUDA autocast (RTX 4090, torch 2.9.1+cu128); see CLAUDE.md.
+- This model uses its author's whole-track chunking, owned by `HTRoformer.separate_track`
+  (`demix_track` delegates to it): chunks every `chunk // overlap` with the last one flush to
+  the end, linear fades on interior boundaries only, no reflect padding of the borders. The
+  stock MSST path differs at the clip edges and joins (about 12-27 dB SNR per stem on a 30 s
+  clip), while this path is bit-identical to the author's pipeline (CPU fp32, CUDA autocast).
+  Every other model keeps the unchanged MSST path.
 - The chunk length must be a multiple of 1024 for this model; `demix_track` checks
   it, and reads the overlap count from `inference.overlap` when `num_overlap` is absent.
 

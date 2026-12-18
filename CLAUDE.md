@@ -73,6 +73,11 @@ Bundle").
   stock blocks round differently (operand order, pinned SDPA kernel, fp16 rotary
   phases) and bit-parity with the reference was the goal. Chunks must be a
   multiple of 1024; the model standardises input itself (no `normalize`).
+  `HTRoformer.separate_track` reproduces the author's whole-track chunking (step =
+  chunk // overlap, last chunk flush to the end, fades on interior boundaries only,
+  no reflect border padding); `demix_track` delegates to any model defining
+  `separate_track`, so only this family leaves the MSST path (kept byte for byte for
+  all others). The MSST path differs from the author's pipeline at edges and joins.
 - `backbone_variant = "value_residual"` enables the experimental learned
   value-residual trunk; standard models keep their original state layout.
 - `src/bs_roformer/model_registry.py` -- `BSModel` + `MODEL_REGISTRY`,
@@ -215,6 +220,10 @@ Development below). Test files:
   difference 0.0, with weights frozen as `prepare_model_for_inference` does. Against
   the reference left un-frozen on CPU the max abs difference is 4.5e-7 -- that is the
   reference differing from itself (requires_grad changes matmul folding), not our code.
+  Whole 30 s clip through `BSRoformerSession` vs the author's pipeline (their helpers,
+  float output): bit-identical on CPU fp32 and CUDA autocast. Pitfall found on the way:
+  `run_folder` passes an interleaved (transposed) tensor and the model's rounding
+  depends on layout, hence `mix.contiguous()` in `separate_track`.
 - `tools/probe_pcunwa_models.py` -- downloads, strict-loads, and optionally runs
   a short forward pass for the pcunwa inventory.
 

@@ -290,7 +290,9 @@ bridges) and is selected by registry `variation = "ht_roformer"`, or `--model_ty
 with explicit paths. Its code in `bs_roformer/ht_roformer.py` is an independent implementation
 written to load the author's published weights; no code from the author's repository is
 included, and its output matches the author's reference bit for bit in the verified profile.
-Run it on drums-only audio; the chunk length (266240) must stay a multiple of 1024 and the
+It follows its author's own whole-track chunking (chunks flush to the end, fades on interior
+boundaries only, no border padding) rather than the MSST path used by the other models, because
+only that reproduces the author's output exactly. Run it on drums-only audio; the chunk length (266240) must stay a multiple of 1024 and the
 model standardises the input itself, so do not add normalisation. The weights carry **no stated
 licence** and the author's README says they are **strictly prohibited for commercial use**.
 

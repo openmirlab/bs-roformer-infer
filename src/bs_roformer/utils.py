@@ -11,6 +11,9 @@ demix_track splits long mixtures into overlapping chunks, applies a linear
 fade-in/out window per chunk to avoid audible seams at chunk boundaries, and
 normalizes the result by the accumulated window weight -- this is what lets
 inference run on audio far longer than a single forward pass could hold in memory.
+A model that defines ``separate_track`` (HTRoformer) owns its chunking: demix_track hands it
+the whole mixture, because that model's published pipeline places chunks differently (flush
+last chunk, interior-only fades, no border padding) and only that reproduces its output.
 Its autocast is scoped to CUDA explicitly: the old torch.cuda.amp.autocast() call
 self-disabled off CUDA anyway, and keeping mixed precision away from the CPU and
 MPS paths stops the device choice from quietly changing numerical output.
@@ -191,11 +194,34 @@ def chunk_geometry(config):
     return C, N
 
 
+def _demix_with_model_chunking(config, separate_track, mix, device, chunk_size, num_overlap):
+    """Whole-track path for model families that publish their own chunking (HTRoformer).
+
+    Same conventions as the MSST path below: CUDA-only autocast, chunks sent to the device
+    one at a time by the model, accumulation on the CPU, a dict of numpy arrays returned."""
+    autocast = (
+        torch.autocast(device_type="cuda")
+        if torch.device(device).type == "cuda"
+        else nullcontext()
+    )
+    with autocast, torch.no_grad():
+        estimated_sources = separate_track(
+            mix.cpu(), device, chunk_size=chunk_size, num_overlap=num_overlap
+        )
+    np.nan_to_num(estimated_sources, copy=False, nan=0.0)
+    if config.training.target_instrument is None:
+        return dict(zip(config.training.instruments, estimated_sources)), None
+    return dict(zip([config.training.target_instrument], estimated_sources)), None
+
+
 def demix_track(config, model, mix, device, first_chunk_time=None):
     C, N = chunk_geometry(config)
     multiple = getattr(getattr(model, "module", model), "length_multiple", 1)
     if C % multiple:
         raise ValueError(f"chunk_size {C} must be a multiple of {multiple} for this model")
+    separate_track = getattr(getattr(model, "module", model), "separate_track", None)
+    if separate_track is not None:
+        return _demix_with_model_chunking(config, separate_track, mix, device, C, N)
     step = C // N
     fade_size = C // 10
     border = C - step

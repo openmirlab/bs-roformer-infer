@@ -122,6 +122,52 @@ def test_demix_track_uses_overlap_key_and_returns_named_stems():
     assert all(stem.shape == (2, 9000) for stem in stems.values())
 
 
+def _reference_whole_track(model, mix, chunk, overlap):
+    """Straightforward chunking oracle: per-sample weights, no vectorised tricks."""
+    total = mix.shape[-1]
+    step = chunk // overlap
+    fade = min(chunk // 10, chunk - step)
+    starts = list(range(0, total - chunk + 1, step))
+    if starts[-1] != total - chunk:
+        starts.append(total - chunk)
+    acc = torch.zeros(model.num_stems, 2, total)
+    norm = torch.zeros(total)
+    for start in starts:
+        with torch.no_grad():
+            out = model(mix[:, start:start + chunk].unsqueeze(0))[0]
+        for i in range(chunk):
+            w = 1.0
+            if i < fade and start > 0:
+                w = i / (fade - 1)
+            if i >= chunk - fade and start + chunk < total:
+                w = (chunk - 1 - i) / (fade - 1)
+            acc[..., start + i] += out[..., i] * w
+            norm[start + i] += w
+    return acc / norm.clamp_min(1e-8)
+
+
+def test_demix_track_uses_the_models_own_whole_track_chunking():
+    model = tiny_model()
+    chunk, total = 2048, 2048 * 3 + 700          # several chunks, last one flush (not on a step)
+    mix = torch.randn(2, total)
+    config = tiny_config()
+    config.audio.chunk_size = chunk
+    stems, _ = demix_track(config, model, mix, "cpu")
+    expected = _reference_whole_track(model, mix, chunk, 2)
+    assert list(stems) == ["a", "b", "c"]
+    for index, name in enumerate(stems):
+        assert stems[name].shape == (2, total)
+        torch.testing.assert_close(torch.from_numpy(stems[name]), expected[index], atol=1e-5, rtol=1e-5)
+
+
+def test_whole_track_shorter_than_one_chunk_is_zero_padded():
+    model = tiny_model()
+    config = tiny_config()
+    config.audio.chunk_size = 2048
+    stems, _ = demix_track(config, model, torch.randn(2, 900), "cpu")
+    assert all(stem.shape == (2, 900) and abs(stem).max() > 0 for stem in stems.values())
+
+
 def test_registry_entry():
     model = MODEL_REGISTRY.get(SLUG)
     assert model.variation == "ht_roformer"

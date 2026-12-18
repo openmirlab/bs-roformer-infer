@@ -433,6 +433,43 @@ class HTRoformer(Module):
         return spectral + residual
 
 
+    def separate_track(self, mix, device, *, chunk_size, num_overlap):
+        """Separate a whole (channels, samples) CPU tensor the way this model was published.
+
+        Chunks start every ``chunk_size // num_overlap`` samples and the last one sits flush
+        against the end (no padding of the signal's borders); a short input is zero-padded to
+        one chunk. Chunks cross-fade linearly over ``min(chunk_size // 10, chunk_size - step)``
+        samples on interior boundaries only, so the first and last chunk keep full weight at
+        the track edges. Only the current chunk visits ``device``; sums stay on the CPU.
+        Returns a float32 numpy array of shape (num_stems, channels, samples).
+        """
+        # run_folder hands over a transposed (interleaved) view; chunks are sliced from a dense
+        # channel-major copy so the model sees the layout the published pipeline gave it.
+        mix = mix.contiguous()
+        total = mix.shape[-1]
+        step = chunk_size // num_overlap
+        fade = min(chunk_size // 10, chunk_size - step)
+        starts = list(range(0, total - chunk_size + 1, step)) if total > chunk_size else [0]
+        if total > chunk_size and starts[-1] != total - chunk_size:
+            starts.append(total - chunk_size)
+        padded = max(starts[-1] + chunk_size, total)
+        if padded > total:
+            mix = F.pad(mix, (0, padded - total))
+
+        summed = torch.zeros(self.num_stems, mix.shape[0], padded)
+        weight_sum = torch.zeros(padded)
+        ramp = torch.linspace(0., 1., fade, device=device) if fade > 0 else None
+        for start in starts:
+            weight = torch.ones(chunk_size, device=device)
+            if fade > 0 and start > 0:
+                weight[:fade] = ramp
+            if fade > 0 and start + chunk_size < padded:
+                weight[-fade:] = ramp.flip(0)
+            stems = self(mix[:, start:start + chunk_size].unsqueeze(0).to(device))[0]
+            summed[..., start:start + chunk_size] += (stems.float() * weight).cpu()
+            weight_sum[start:start + chunk_size] += weight.cpu()
+        return (summed / weight_sum.clamp_min(1e-8))[..., :total].numpy()
+
 def _pack_rows(x):
     """(b, a, c, d) -> ((b a), c, d) plus the leading shape needed to undo it.
 
