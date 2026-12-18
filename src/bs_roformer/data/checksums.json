@@ -257,6 +257,14 @@
     "revive_v3e_config.yaml": {
       "sha256": "6b9d5fb6aeda6b0941f937e4e4883643e3187331ff403fb820c7aa6af4b02dbb",
       "size": 2382
+    },
+    "dereverb_room_anvuew_sdr_13.7432.ckpt": {
+      "sha256": "2edec521f09e26341c1923dc82c8c52dbc86478b42b9999f679535743c970cb3",
+      "size": 118128452
+    },
+    "dereverb_room_anvuew.yaml": {
+      "sha256": "c37e3039521d79cd1daff129857f69fa80c6a1f383a0fe8cda757f2dfc5032f8",
+      "size": 1991
     }
   }
 }

@@ -210,6 +210,12 @@
       "checkpoint": "bs_roformer_revive3e.ckpt",
       "config": "revive_v3e_config.yaml",
       "category": "vocals"
+    },
+    "roformer-model-bs-roformer-dereverb-room-by-anvuew": {
+      "name": "Roformer Model: BS Roformer | De-Reverb Room (mono) by anvuew SDR 13.7432",
+      "checkpoint": "dereverb_room_anvuew_sdr_13.7432.ckpt",
+      "config": "dereverb_room_anvuew.yaml",
+      "category": "dereverb"
     }
   }
 }

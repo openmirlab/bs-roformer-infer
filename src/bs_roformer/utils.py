@@ -146,7 +146,27 @@ def _apply_row_groups(model):
             module.forward = _row_grouped(module)
 
 
+def _model_channels(model):
+    core = getattr(model, "module", model)          # unwrap nn.DataParallel
+    return getattr(core, "audio_channels", 2)
+
+
 def demix_track(config, model, mix, device, first_chunk_time=None):
+    """Separate a [channels, samples] mixture with overlap-add.
+
+    Mono models (``stereo: false``) separate each input channel on its own and the
+    results are stacked back, matching a per-channel run of upstream MSST, which only
+    accepts mono input for such models. Identical channels (a mono file duplicated to
+    stereo) are separated once."""
+    if _model_channels(model) == 1 and mix.shape[0] > 1:
+        if all(torch.equal(mix[0], mix[c]) for c in range(1, mix.shape[0])):
+            single, first_chunk_time = demix_track(config, model, mix[:1], device, first_chunk_time)
+            return {k: np.repeat(v, mix.shape[0], axis=0) for k, v in single.items()}, first_chunk_time
+        parts = []
+        for c in range(mix.shape[0]):
+            out, first_chunk_time = demix_track(config, model, mix[c:c + 1], device, first_chunk_time)
+            parts.append(out)
+        return {k: np.concatenate([p[k] for p in parts], axis=0) for k in parts[0]}, first_chunk_time
     # chunk_size moved between config sections across upstream config versions.
     if hasattr(config.inference, "chunk_size"):
         C = config.inference.chunk_size

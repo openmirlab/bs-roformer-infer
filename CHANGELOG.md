@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Mono models (`stereo: false`) are supported: each input channel is separated on its
+  own and the results are stacked back (identical channels run once), matching a
+  per-channel run of upstream MSST, which only accepts mono input for such models.
+- anvuew `dereverb_room` (GPL-3.0), a mono vocal room-reverb remover.
+
 ## [0.2.0] - 2026-12-18
 
 ### Distribution
