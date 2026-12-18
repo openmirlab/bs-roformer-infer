@@ -756,6 +756,244 @@ url = "https://huggingface.co/pcunwa/BS-Roformer-Large-Inst/resolve/main/config.
 sha256 = "85d10906007df21ee48dbb86faa09205609274eb38ea224dce767e2844d0a934"
 size = 1973
 
+[models.roformer-model-bs-roformer-trombone-by-jotapemj]
+name = "Roformer Model: BS Roformer | Trombone by Jotapemj"
+category = "vocals"
+license = "mit"
+provenance = "Jotapemj/bs-roformer-trombone Hugging Face repository (viperx BS-RoFormer fine-tune)"
+source_revision = "b4e69ace31d85a9837cba1d20081d97d2d8dc8e6"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-trombone-by-jotapemj.artifacts]]
+kind = "checkpoint"
+name = "bs_roformer_trombone_viperx_v1.ckpt"
+url = "https://huggingface.co/Jotapemj/bs-roformer-trombone/resolve/b4e69ace31d85a9837cba1d20081d97d2d8dc8e6/bs_roformer_trombone_viperx_v1.ckpt"
+sha256 = "cdd79dcf44f9ce4bfb6c7c56fb48b71fa72d6cc2a3689c7f3c1aceff392f197d"
+size = 319750240
+
+[[models.roformer-model-bs-roformer-trombone-by-jotapemj.artifacts]]
+kind = "config"
+name = "bs_roformer_trombone_viperx_v1.yaml"
+url = "https://huggingface.co/Jotapemj/bs-roformer-trombone/resolve/b4e69ace31d85a9837cba1d20081d97d2d8dc8e6/bs_roformer_trombone_viperx_v1.yaml"
+sha256 = "38804eab759bc8926fc02657b7cf7927d1546baeabf18cdcb4c8187fc33f7939"
+size = 1869
+
+# cand 3 | COMPATIBLE | strict-load OK (model=1170 ckpt=1170 missing=0 unexpected=0 mismatch=0) | chunk 960000 hop 512
+# note: dropped at default (harmless): skip_connection=False
+[models.roformer-model-bs-roformer-hyperace-chinese-folkopera-by-pymss]
+name = "Roformer Model: BS Roformer | HyperACE Chinese FolkOpera by pymss-project"
+category = "vocals"
+variation = "hyperace"
+license = "mit"
+provenance = "pymss-project/BS-Roformer-HyperACE-Chinese-FolkOpera Hugging Face repository (config byte-identical to pcunwa HyperACE v2 vocals config)"
+source_revision = "fdbdc4e61356d86c94533ec01732b75b52f24dcd"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-hyperace-chinese-folkopera-by-pymss.artifacts]]
+kind = "checkpoint"
+name = "BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt"
+url = "https://huggingface.co/pymss-project/BS-Roformer-HyperACE-Chinese-FolkOpera/resolve/fdbdc4e61356d86c94533ec01732b75b52f24dcd/BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt"
+sha256 = "69ee40e6121255cbe87e958d8294f302fe6377dd2d4eff0fe629be270854ff88"
+size = 288551093
+
+[[models.roformer-model-bs-roformer-hyperace-chinese-folkopera-by-pymss.artifacts]]
+kind = "config"
+name = "BS-Roformer-HyperACE-Chinese-FolkOpera.yaml"
+url = "https://huggingface.co/pymss-project/BS-Roformer-HyperACE-Chinese-FolkOpera/resolve/fdbdc4e61356d86c94533ec01732b75b52f24dcd/BS-Roformer-HyperACE-Chinese-FolkOpera.yaml"
+sha256 = "033e57abee226a480ef410e0631b9fe00e8b7bc9a3bb5fe55659d0b43a238701"
+size = 1969
+
+# cand 4 | COMPATIBLE-AFTER-ISTFT-FIX | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 220500 hop 512
+# reason: chunk_size 220500 % hop 512 = 340
+[models.roformer-model-bs-roformer-delimit-by-becruily]
+name = "Roformer Model: BS Roformer | Delimit by becruily"
+category = "vocals"
+license = "cc-by-nc-4.0"
+provenance = "becruily/bs-roformer-delimit Hugging Face repository"
+source_revision = "94ae15a5bd03dedca4bb30311d13448b717d6c66"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-delimit-by-becruily.artifacts]]
+kind = "checkpoint"
+name = "becruily_delimit.ckpt"
+url = "https://huggingface.co/becruily/bs-roformer-delimit/resolve/94ae15a5bd03dedca4bb30311d13448b717d6c66/becruily_delimit.ckpt"
+sha256 = "c10473cc54c18d525f0514ff63dad57a47a65f26c89d7a2f262e9c61a2129d82"
+size = 102323090
+
+[[models.roformer-model-bs-roformer-delimit-by-becruily.artifacts]]
+kind = "config"
+name = "config_becruily_delimit.yaml"
+url = "https://huggingface.co/becruily/bs-roformer-delimit/resolve/94ae15a5bd03dedca4bb30311d13448b717d6c66/config_becruily_delimit.yaml"
+sha256 = "2079f6e6a61c9bd442c9802e1cc17c4d6ffd6fa90f9e44da8930b884da2c576b"
+size = 887
+
+# cand 8 | COMPATIBLE | strict-load OK (model=611 ckpt=611 missing=0 unexpected=0 mismatch=0) | chunk 352768 hop 512
+[models.roformer-model-bs-roformer-dereverb-8-256dim-8depth-by-anvuew]
+name = "Roformer Model: BS Roformer | De-Reverb 8_256dim_8depth (archive) by anvuew"
+category = "dereverb"
+license = "gpl-3.0"
+provenance = "anvuew/dereverb_bs_roformer Hugging Face repository, archive/"
+source_revision = "bd5c6b55a429b4b74ce85fe5dcb690cfe36d91ec"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-dereverb-8-256dim-8depth-by-anvuew.artifacts]]
+kind = "checkpoint"
+name = "deverb_bs_roformer_8_256dim_8depth.ckpt"
+url = "https://huggingface.co/anvuew/dereverb_bs_roformer/resolve/bd5c6b55a429b4b74ce85fe5dcb690cfe36d91ec/archive/deverb_bs_roformer_8_256dim_8depth.ckpt"
+sha256 = "ee204fc59fa4111674536d47bd1ef3759acb9f7cf5a759ec4b867a828bb76c64"
+size = 170770820
+
+[[models.roformer-model-bs-roformer-dereverb-8-256dim-8depth-by-anvuew.artifacts]]
+kind = "config"
+name = "deverb_bs_roformer_8_256dim_8depth.yaml"
+url = "https://huggingface.co/anvuew/dereverb_bs_roformer/resolve/bd5c6b55a429b4b74ce85fe5dcb690cfe36d91ec/archive/deverb_bs_roformer_8_256dim_8depth.yaml"
+sha256 = "8a7a2e058bf21c73ae6e08301808c8de18cf113c343ede836a290d26e83af283"
+size = 2357
+
+# cand 7 | COMPATIBLE-AFTER-ISTFT-FIX | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 352800 hop 512
+# reason: chunk_size 352800 % hop 512 = 32
+# note: dropped at default (harmless): skip_connection=False
+[models.roformer-model-bs-roformer-karaoke-is-by-gabox]
+name = "Roformer Model: BS Roformer | Karaoke (IS) by Gabox"
+category = "karaoke"
+license = "none-stated"
+provenance = "GaboxR67/MelBandRoformers Hugging Face repository, bsroformers/"
+source_revision = "7860d31d8cc1c73b46c1cbdc2b497210c97478ae"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-karaoke-is-by-gabox.artifacts]]
+kind = "checkpoint"
+name = "bs_karaoke_gabox_IS.ckpt"
+url = "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/bsroformers/bs_karaoke_gabox_IS.ckpt"
+sha256 = "db8357825398d4231031ad1ab4aa12a94bcaad8d67e8ce5e4b3c5b48fdee1d4f"
+size = 204483448
+
+[[models.roformer-model-bs-roformer-karaoke-is-by-gabox.artifacts]]
+kind = "config"
+name = "karaoke_bs_roformer.yaml"
+url = "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/bsroformers/karaoke_bs_roformer.yaml"
+sha256 = "ee6ce776404db78dc115179a9f5ca67c06dd379fbd2611890f3637a3caa14b7c"
+size = 1999
+
+# cand 7 | COMPATIBLE-AFTER-ISTFT-FIX | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 352800 hop 512
+# reason: chunk_size 352800 % hop 512 = 32
+# note: dropped at default (harmless): skip_connection=False
+[models.roformer-model-bs-roformer-karaoke-last-by-gabox]
+name = "Roformer Model: BS Roformer | Karaoke (last) by Gabox"
+category = "karaoke"
+license = "none-stated"
+provenance = "GaboxR67/MelBandRoformers Hugging Face repository, bsroformers/"
+source_revision = "7860d31d8cc1c73b46c1cbdc2b497210c97478ae"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-karaoke-last-by-gabox.artifacts]]
+kind = "checkpoint"
+name = "last_bs_roformer.ckpt"
+url = "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/bsroformers/last_bs_roformer.ckpt"
+sha256 = "028ea94e354218fb4218b76233834a82e281661bcb6e613f6d04a7173b6455eb"
+size = 204483448
+
+[[models.roformer-model-bs-roformer-karaoke-last-by-gabox.artifacts]]
+kind = "config"
+name = "karaoke_bs_roformer.yaml"
+url = "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/bsroformers/karaoke_bs_roformer.yaml"
+sha256 = "ee6ce776404db78dc115179a9f5ca67c06dd379fbd2611890f3637a3caa14b7c"
+size = 1999
+
+# cand 10 | COMPATIBLE | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 352800 hop 441
+[models.roformer-model-bs-roformer-ep-317-sdr-12-9755-by-viperx]
+name = "Roformer Model: BS Roformer | ep 317 SDR 12.9755 by viperx"
+category = "vocals"
+license = "mit"
+provenance = "Politrees/UVR_resources Hugging Face repository (mirror of viperx UVR release; same LFS oid is the only upstream identity evidence)"
+source_revision = "929e057b81aa49bc2e6490bef8671f47b2c120f6"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-ep-317-sdr-12-9755-by-viperx.artifacts]]
+kind = "checkpoint"
+name = "model_bs_roformer_ep_317_sdr_12.9755.ckpt"
+url = "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/model_bs_roformer_ep_317_sdr_12.9755.ckpt"
+sha256 = "5b84f37e8d444c8cb30c79d77f613a41c05868ff9c9ac6c7049c00aefae115aa"
+size = 639331213
+
+[[models.roformer-model-bs-roformer-ep-317-sdr-12-9755-by-viperx.artifacts]]
+kind = "config"
+name = "config_bs_roformer_ep_317_sdr_12.9755.yaml"
+url = "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/config_bs_roformer_ep_317_sdr_12.9755.yaml"
+sha256 = "2bfdd16c656bd9519aba757cc4f8834b7ede675eb1e00ec4772d74ae1c41af7f"
+size = 2273
+
+# cand 10 | COMPATIBLE | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 352800 hop 441
+[models.roformer-model-bs-roformer-ep-368-sdr-12-9628-by-viperx]
+name = "Roformer Model: BS Roformer | ep 368 SDR 12.9628 by viperx"
+category = "vocals"
+license = "mit"
+provenance = "Politrees/UVR_resources Hugging Face repository (mirror of viperx UVR release; same LFS oid is the only upstream identity evidence)"
+source_revision = "929e057b81aa49bc2e6490bef8671f47b2c120f6"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-ep-368-sdr-12-9628-by-viperx.artifacts]]
+kind = "checkpoint"
+name = "model_bs_roformer_ep_368_sdr_12.9628.ckpt"
+url = "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/model_bs_roformer_ep_368_sdr_12.9628.ckpt"
+sha256 = "f6c94864adfb73bbb0ca58ec14d58dd0b364549e9fb61433ae51916f3e2f8d0b"
+size = 639317465
+
+[[models.roformer-model-bs-roformer-ep-368-sdr-12-9628-by-viperx.artifacts]]
+kind = "config"
+name = "config_bs_roformer_ep_368_sdr_12.9628.yaml"
+url = "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/config_bs_roformer_ep_368_sdr_12.9628.yaml"
+sha256 = "aea599b3f9bd4892a9c6bf5ac7c44787d3c99f717903d16054702665d477c86b"
+size = 2274
+
+# cand 10 | COMPATIBLE | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 131584 hop 512
+[models.roformer-model-bs-roformer-ep-937-sdr-10-5309-by-viperx]
+name = "Roformer Model: BS Roformer | ep 937 SDR 10.5309 by viperx"
+category = "instrumental"
+license = "mit"
+provenance = "Politrees/UVR_resources Hugging Face repository (mirror of viperx UVR release; same LFS oid is the only upstream identity evidence)"
+source_revision = "929e057b81aa49bc2e6490bef8671f47b2c120f6"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-ep-937-sdr-10-5309-by-viperx.artifacts]]
+kind = "checkpoint"
+name = "model_bs_roformer_ep_937_sdr_10.5309.ckpt"
+url = "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/model_bs_roformer_ep_937_sdr_10.5309.ckpt"
+sha256 = "a2e825a03bc908cb04dbd88eddeefbf5147dd1cf1f95cebf453d9dbfabec494b"
+size = 393068365
+
+[[models.roformer-model-bs-roformer-ep-937-sdr-10-5309-by-viperx.artifacts]]
+kind = "config"
+name = "config_bs_roformer_ep_937_sdr_10.5309.yaml"
+url = "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/config_bs_roformer_ep_937_sdr_10.5309.yaml"
+sha256 = "302b6cee54adf39743b097b145ad4f64c37f3bd31b84791da32f963fb3692d04"
+size = 2368
+
+# cand 7 | COMPATIBLE | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 749259 hop 441
+# note: dropped at default (harmless): skip_connection=False
+# PAIRING (unverified): no config for this file in the Gabox repo; config of the same-size pcunwa Resurrection Instrumental used (architecture strict-load OK with it and with bsroformers/karaoke_bs_roformer.yaml); instrumental/vocals role unverified
+[models.roformer-model-bs-roformer-resurrection-exp-by-gabox]
+name = "Roformer Model: BS Roformer | Resurrection (experimental) by Gabox"
+category = "instrumental"
+license = "none-stated"
+provenance = "GaboxR67/MelBandRoformers Hugging Face repository, melbandroformers/experimental/ (a BS-Roformer file filed under the mel folder; config borrowed from pcunwa/BS-Roformer-Resurrection)"
+source_revision = "7860d31d8cc1c73b46c1cbdc2b497210c97478ae"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-resurrection-exp-by-gabox.artifacts]]
+kind = "checkpoint"
+name = "BS_ResurrectioN.ckpt"
+url = "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/melbandroformers/experimental/BS_ResurrectioN.ckpt"
+sha256 = "d28b3a422531e1ca482d29302a5b67614eb45c09d72ce954258011ce24ef0919"
+size = 204483033
+
+[[models.roformer-model-bs-roformer-resurrection-exp-by-gabox.artifacts]]
+kind = "config"
+name = "BS-Roformer-Resurrection-Inst-Config.yaml"
+url = "https://huggingface.co/pcunwa/BS-Roformer-Resurrection/resolve/8fc1a62f765e3e738db8394d7e87e379acc4c675/BS-Roformer-Resurrection-Inst-Config.yaml"
+sha256 = "0c67e988e1d608a4d3414f602dd3593ec927913c60618d1ff981baec40455cb0"
+size = 2632
+
 [models.roformer-model-bs-roformer-fnf2-by-mrdense267]
 name = "Roformer Model: BS Roformer | FNF2 by MrDense267"
 category = "vocals"
@@ -781,6 +1019,7 @@ size = 2769
 # cand 6 | INCOMPATIBLE | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 65536 hop 512
 # reason: ckpt is a full training checkpoint (WRAPPED:epoch,optimizer_name,optimizer_state_dict,scheduler_state_dict,best_metric,all_metrics,all_losses,model_state_dict); weights nested under model_state_dict; load_checkpoint_state() returns the wrapper and load_state_dict() rejects it
 # note: dropped at default (harmless): skip_connection=False
+
 [models.roformer-model-bs-roformer-fnf2-old-by-mrdense267]
 name = "Roformer Model: BS Roformer | FNF2 (old) by MrDense267"
 category = "vocals"
