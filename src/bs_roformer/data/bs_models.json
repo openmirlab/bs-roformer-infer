@@ -211,6 +211,79 @@
       "config": "revive_v3e_config.yaml",
       "category": "vocals"
     },
+    "roformer-model-bs-roformer-trombone-by-jotapemj": {
+      "name": "Roformer Model: BS Roformer | Trombone by Jotapemj",
+      "checkpoint": "bs_roformer_trombone_viperx_v1.ckpt",
+      "config": "bs_roformer_trombone_viperx_v1.yaml",
+      "category": "vocals"
+    },
+    "roformer-model-bs-roformer-hyperace-chinese-folkopera-by-pymss": {
+      "name": "Roformer Model: BS Roformer | HyperACE Chinese FolkOpera by pymss-project",
+      "checkpoint": "BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt",
+      "config": "BS-Roformer-HyperACE-Chinese-FolkOpera.yaml",
+      "category": "vocals",
+      "variation": "hyperace"
+    },
+    "roformer-model-bs-roformer-delimit-by-becruily": {
+      "name": "Roformer Model: BS Roformer | Delimit by becruily",
+      "checkpoint": "becruily_delimit.ckpt",
+      "config": "config_becruily_delimit.yaml",
+      "category": "vocals"
+    },
+    "roformer-model-bs-roformer-dereverb-8-256dim-8depth-by-anvuew": {
+      "name": "Roformer Model: BS Roformer | De-Reverb 8_256dim_8depth (archive) by anvuew",
+      "checkpoint": "deverb_bs_roformer_8_256dim_8depth.ckpt",
+      "config": "deverb_bs_roformer_8_256dim_8depth.yaml",
+      "category": "dereverb"
+    },
+    "roformer-model-bs-roformer-karaoke-is-by-gabox": {
+      "name": "Roformer Model: BS Roformer | Karaoke (IS) by Gabox",
+      "checkpoint": "bs_karaoke_gabox_IS.ckpt",
+      "config": "karaoke_bs_roformer.yaml",
+      "category": "karaoke"
+    },
+    "roformer-model-bs-roformer-karaoke-last-by-gabox": {
+      "name": "Roformer Model: BS Roformer | Karaoke (last) by Gabox",
+      "checkpoint": "last_bs_roformer.ckpt",
+      "config": "karaoke_bs_roformer.yaml",
+      "category": "karaoke"
+    },
+    "roformer-model-bs-roformer-ep-317-sdr-12-9755-by-viperx": {
+      "name": "Roformer Model: BS Roformer | ep 317 SDR 12.9755 by viperx",
+      "checkpoint": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
+      "config": "config_bs_roformer_ep_317_sdr_12.9755.yaml",
+      "category": "vocals"
+    },
+    "roformer-model-bs-roformer-ep-368-sdr-12-9628-by-viperx": {
+      "name": "Roformer Model: BS Roformer | ep 368 SDR 12.9628 by viperx",
+      "checkpoint": "model_bs_roformer_ep_368_sdr_12.9628.ckpt",
+      "config": "config_bs_roformer_ep_368_sdr_12.9628.yaml",
+      "category": "vocals"
+    },
+    "roformer-model-bs-roformer-ep-937-sdr-10-5309-by-viperx": {
+      "name": "Roformer Model: BS Roformer | ep 937 SDR 10.5309 by viperx",
+      "checkpoint": "model_bs_roformer_ep_937_sdr_10.5309.ckpt",
+      "config": "config_bs_roformer_ep_937_sdr_10.5309.yaml",
+      "category": "instrumental"
+    },
+    "roformer-model-bs-roformer-resurrection-exp-by-gabox": {
+      "name": "Roformer Model: BS Roformer | Resurrection (experimental) by Gabox",
+      "checkpoint": "BS_ResurrectioN.ckpt",
+      "config": "BS-Roformer-Resurrection-Inst-Config.yaml",
+      "category": "instrumental"
+    },
+    "roformer-model-bs-roformer-fnf2-by-mrdense267": {
+      "name": "Roformer Model: BS Roformer | FNF2 by MrDense267",
+      "checkpoint": "model.ckpt",
+      "config": "config.yaml",
+      "category": "vocals"
+    },
+    "roformer-model-bs-roformer-fnf2-old-by-mrdense267": {
+      "name": "Roformer Model: BS Roformer | FNF2 (old) by MrDense267",
+      "checkpoint": "model_old.ckpt",
+      "config": "config.yaml",
+      "category": "vocals"
+    },
     "roformer-model-bs-roformer-dereverb-room-by-anvuew": {
       "name": "Roformer Model: BS Roformer | De-Reverb Room (mono) by anvuew SDR 13.7432",
       "checkpoint": "dereverb_room_anvuew_sdr_13.7432.ckpt",
