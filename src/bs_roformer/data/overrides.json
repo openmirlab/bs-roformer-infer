@@ -33,7 +33,8 @@
     "BS-Roformer-Resurrection.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Resurrection/resolve/8fc1a62f765e3e738db8394d7e87e379acc4c675/BS-Roformer-Resurrection.ckpt",
     "bs_roformer_revive.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/bs_roformer_revive.ckpt",
     "bs_roformer_revive2.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/bs_roformer_revive2.ckpt",
-    "bs_roformer_revive3e.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/bs_roformer_revive3e.ckpt"
+    "bs_roformer_revive3e.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/bs_roformer_revive3e.ckpt",
+    "mini_bs_roformer_v2_5_46m.safetensors": "https://huggingface.co/HiDolen/Mini-BS-RoFormer-V2.5-46.2M/resolve/7c9eaec2623374cdaacc199304fb56cbae3a42d5/model.safetensors"
   },
   "configs": {
     "BS-Rofo-SW-Fixed.yaml": "https://huggingface.co/enerjazzer/BS-ROFO-SW-Fixed/resolve/main/BS-Rofo-SW-Fixed.yaml",
@@ -65,6 +66,7 @@
     "BS-Roformer-Resurrection-Config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Resurrection/resolve/8fc1a62f765e3e738db8394d7e87e379acc4c675/BS-Roformer-Resurrection-Config.yaml",
     "revive_config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/config.yaml",
     "revive_v2_config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/config.yaml",
-    "revive_v3e_config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/config.yaml"
+    "revive_v3e_config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/config.yaml",
+    "mini_bs_roformer_v2_5_46m_config.json": "https://huggingface.co/HiDolen/Mini-BS-RoFormer-V2.5-46.2M/resolve/7c9eaec2623374cdaacc199304fb56cbae3a42d5/config.json"
   }
 }

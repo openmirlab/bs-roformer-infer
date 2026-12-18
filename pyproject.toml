@@ -51,9 +51,16 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Mini-BS-RoFormer checkpoints are .safetensors files. Optional, not core: every other
+# registry model is a pickled .ckpt, and safetensors ships compiled wheels that most
+# installs never need. Loading a .safetensors file without it raises an install hint.
+mini = [
+    "safetensors>=0.4",
+]
 dev = [
     "pytest>=7.0",
     "ruff>=0.5",
+    "safetensors>=0.4",
 ]
 
 [project.urls]

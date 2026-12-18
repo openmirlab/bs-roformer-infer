@@ -755,3 +755,34 @@ name = "bs_large_v2_inst_config.yaml"
 url = "https://huggingface.co/pcunwa/BS-Roformer-Large-Inst/resolve/main/config.yaml"
 sha256 = "85d10906007df21ee48dbb86faa09205609274eb38ea224dce767e2844d0a934"
 size = 1973
+
+[models.roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen]
+name = "Roformer Model: BS Roformer | Mini V2.5 46M by HiDolen"
+category = "four-stem"
+variation = "mini"
+license = "cc-by-nc-4.0"
+provenance = "HiDolen/Mini-BS-RoFormer-V2.5-46.2M Hugging Face repository (byte-identical mirror: koidn/Mini-BS-RoFormer-V2.5-46.2M); weights only, loaded by this package's independent implementation"
+source_revision = "7c9eaec2623374cdaacc199304fb56cbae3a42d5"
+updated_at = "2026-12-18"
+
+# config.json records the architecture and only the 8 s training chunk, so the inference
+# settings the authors' README/separate() use (chunk = training chunk, hop = chunk // 2,
+# stems bass/drums/other/vocals) live here.
+[models.roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen.inference]
+chunk_size = 352800
+num_overlap = 2
+instruments = ["bass", "drums", "other", "vocals"]
+
+[[models.roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen.artifacts]]
+kind = "checkpoint"
+name = "mini_bs_roformer_v2_5_46m.safetensors"
+url = "https://huggingface.co/HiDolen/Mini-BS-RoFormer-V2.5-46.2M/resolve/7c9eaec2623374cdaacc199304fb56cbae3a42d5/model.safetensors"
+sha256 = "0f173c42b871f849905db96c4197488b683e0398af4673b902e60dd347785180"
+size = 92409096
+
+[[models.roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen.artifacts]]
+kind = "config"
+name = "mini_bs_roformer_v2_5_46m_config.json"
+url = "https://huggingface.co/HiDolen/Mini-BS-RoFormer-V2.5-46.2M/resolve/7c9eaec2623374cdaacc199304fb56cbae3a42d5/config.json"
+sha256 = "5f228ea7ec785a3cc8b465b74aadc1cf1f62a94dbf3afe3c3dfde121ddc263ab"
+size = 2133

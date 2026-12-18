@@ -5,6 +5,8 @@ registry model (default: the recommended SW model) is looked up in the models di
 ($BS_ROFORMER_MODELS_PATH > ~/.cache/bs-roformer-infer > legacy ./models) and
 downloaded sha256-verified on first use via download.ensure_model_assets --
 explicit paths always win and skip all of that.
+Mini-BS-RoFormer checkpoints (config.json + .safetensors) are routed through
+`load_run_config` and the `"mini"` variation instead of a YAML training config.
 Training configs sometimes embed `!!python/tuple` YAML tags; SafeLoaderWithTuple
 downgrades those to plain lists so `yaml.load` never has to execute an arbitrary
 Python-object constructor, and utils.get_model_from_config converts the needed
@@ -21,7 +23,7 @@ registry metadata. `output_format` controls the written subtype/suffix
 `"wav_float32"` everywhere in this package so existing callers keep today's
 behavior unless they opt in.
 
-Reads: .utils (demix_track, get_model_from_config, load_checkpoint_state, prepare_model_for_inference),
+Reads: .mini_bs_roformer (lazy: config.json loading), .utils (demix_track, get_model_from_config, load_checkpoint_state, prepare_model_for_inference),
 .download (ensure_model_assets), .checkpoints (checkpoint_metadata),
 .model_registry (DEFAULT_MODEL), yaml, ml_collections, torch
 """
@@ -122,6 +124,26 @@ class OutputManifest:
 
     def as_dict(self) -> dict[str, list[dict[str, str]]]:
         return {"outputs": [output.as_dict() for output in self.outputs]}
+
+
+def load_run_config(config_path, variation=None, model_name=None) -> ConfigDict:
+    """Parse a model config file: training-style YAML, or a Mini-BS-RoFormer config.json.
+
+    A `.json` config (or variation "mini") is the published architecture file of a
+    Mini-BS-RoFormer checkpoint; its chunk/overlap/stem settings come from the registry
+    entry's `inference` table when `model_name` is a registry model."""
+    from .mini_bs_roformer import MINI_VARIATION, is_mini_config_path, load_mini_config
+
+    if variation == MINI_VARIATION or is_mini_config_path(config_path):
+        settings = None
+        if model_name:
+            try:
+                settings = checkpoint_metadata(model_name).get("inference")
+            except KeyError:
+                settings = None
+        return load_mini_config(config_path, settings)
+    with open(config_path) as f:
+        return ConfigDict(yaml.load(f, Loader=SafeLoaderWithTuple))
 
 
 def _configured_output_ids(config: ConfigDict) -> list[str]:
@@ -271,15 +293,16 @@ def proc_folder(args) -> OutputManifest:
     if torch.cuda.is_available():
         torch.backends.cudnn.benchmark = True
 
-    with open(args.config_path) as f:
-        config = ConfigDict(yaml.load(f, Loader=SafeLoaderWithTuple))
+    variation = getattr(args, "model_variation", None) or _sniffed_variation(args.config_path)
+    args.model_variation = variation
+    config = load_run_config(args.config_path, variation, getattr(args, "model", None))
 
     print(f"Using model weights: {args.model_path}")
 
     model = get_model_from_config(
         args.model_type,
         config,
-        model_variation=getattr(args, "model_variation", None),
+        model_variation=variation,
     )
     model.load_state_dict(
         load_checkpoint_state(args.model_path, map_location=torch.device("cpu"))
@@ -297,6 +320,12 @@ def proc_folder(args) -> OutputManifest:
         model, args, config, device, verbose=False,
         output_format=getattr(args, "output_format", DEFAULT_OUTPUT_FORMAT),
     )
+
+
+def _sniffed_variation(config_path):
+    """Explicit --config_path files that are JSON are Mini-BS-RoFormer configs."""
+    from .mini_bs_roformer import MINI_VARIATION, is_mini_config_path
+    return MINI_VARIATION if is_mini_config_path(config_path) else None
 
 
 def _resolve_model_assets(args: argparse.Namespace, parser: argparse.ArgumentParser) -> None:

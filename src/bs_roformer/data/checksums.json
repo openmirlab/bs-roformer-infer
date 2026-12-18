@@ -257,6 +257,14 @@
     "revive_v3e_config.yaml": {
       "sha256": "6b9d5fb6aeda6b0941f937e4e4883643e3187331ff403fb820c7aa6af4b02dbb",
       "size": 2382
+    },
+    "mini_bs_roformer_v2_5_46m.safetensors": {
+      "sha256": "0f173c42b871f849905db96c4197488b683e0398af4673b902e60dd347785180",
+      "size": 92409096
+    },
+    "mini_bs_roformer_v2_5_46m_config.json": {
+      "sha256": "5f228ea7ec785a3cc8b465b74aadc1cf1f62a94dbf3afe3c3dfde121ddc263ab",
+      "size": 2133
     }
   }
 }

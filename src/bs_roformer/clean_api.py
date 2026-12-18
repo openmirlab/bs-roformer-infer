@@ -6,9 +6,9 @@ surfaces the exact output files run_folder() wrote, instead of inventing metadat
 from the registry, so callers can treat it like a receipt for the work just done.
 
 Reads: .checkpoints (checkpoint_metadata), .download (ensure_model_assets,
-get_file_hash), .inference (OutputManifest, SafeLoaderWithTuple,
-_select_device, run_folder), .utils (get_model_from_config,
-load_checkpoint_state), yaml, ml_collections, torch
+get_file_hash), .inference (OutputManifest, SafeLoaderWithTuple, load_run_config,
+_sniffed_variation, _select_device, run_folder), .mini_bs_roformer (MINI_VARIATION),
+.utils (get_model_from_config, load_checkpoint_state), yaml, ml_collections, torch
 """
 
 from __future__ import annotations
@@ -58,6 +58,11 @@ class BSRoformerSession:
         except KeyError:
             return {"artifacts": []}
 
+    def _variation(self):
+        from .inference import _sniffed_variation
+
+        return self._metadata().get("variation") or _sniffed_variation(self.config_path)
+
     def load(self):
         if self._status == "ready":
             return self
@@ -66,15 +71,20 @@ class BSRoformerSession:
         self._status = "loading"
         try:
             from .download import ensure_model_assets
-            from .inference import SafeLoaderWithTuple
+            from .inference import SafeLoaderWithTuple, load_run_config
+            from .mini_bs_roformer import MINI_VARIATION
 
             if self.model_path is None or self.config_path is None:
                 self.model_path, self.config_path = ensure_model_assets(
                     self.model_name,
                     models_dir=self.models_dir,
                 )
-            with self.config_path.open() as handle:
-                self._config = ConfigDict(yaml.load(handle, Loader=SafeLoaderWithTuple))
+            variation = self._variation()
+            if variation == MINI_VARIATION:
+                self._config = load_run_config(self.config_path, variation, self.model_name)
+            else:
+                with self.config_path.open() as handle:
+                    self._config = ConfigDict(yaml.load(handle, Loader=SafeLoaderWithTuple))
 
             self._load_torch()
             self._status = "ready"
@@ -108,7 +118,7 @@ class BSRoformerSession:
         self._model = get_model_from_config(
             "bs_roformer",
             self._config,
-            model_variation=self._metadata().get("variation"),
+            model_variation=self._variation(),
         )
         self._verify_checkpoint_hash()
         self._model.load_state_dict(load_checkpoint_state(self.model_path, map_location="cpu"))

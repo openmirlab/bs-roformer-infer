@@ -1,0 +1,21 @@
+{
+  "seed": 20261218,
+  "torch": "2.9.1+cu128",
+  "output_shape": [
+    1,
+    4,
+    2,
+    88200
+  ],
+  "output_sha256": "11adf105bfaa61f3e0ddbfce25c63a8ff09809a5c87203fab9b78e65e757652c",
+  "stem_rms": [
+    9.143069746853528e-06,
+    0.0490279794330947,
+    0.15880775545723924,
+    4.232635105993168e-05
+  ],
+  "checkpoint_sha256": "0f173c42b871f849905db96c4197488b683e0398af4673b902e60dd347785180",
+  "config_sha256": "5f228ea7ec785a3cc8b465b74aadc1cf1f62a94dbf3afe3c3dfde121ddc263ab",
+  "cpu_note": "recorded CPU fp32, torch.set_num_threads(1); the exact digest is only asserted on the same torch build",
+  "parity": "same weights and audio: torch.equal vs authors' reference on CPU fp32, CUDA fp32, CUDA bf16 (2026-12-18)"
+}

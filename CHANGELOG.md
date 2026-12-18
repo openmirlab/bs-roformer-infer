@@ -1,5 +1,25 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Mini-BS-RoFormer V2.5 (46.2M, HiDolen; `koidn/` is a byte-identical mirror) as
+  `roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen`: four stems (bass, drums, other,
+  vocals), loaded from the authors' `config.json` + `model.safetensors`. New module
+  `bs_roformer.mini_bs_roformer` is an independent MIT implementation (no authors' code);
+  on the same weights and audio its output is bit-identical (`torch.equal`) to the
+  authors' reference on CPU fp32, CUDA fp32 and CUDA bf16. Selected through registry
+  `variation = "mini"`; `.json` configs and `.safetensors` checkpoints are also detected for
+  explicit `--model_path/--config_path`. Inference settings (8 s chunk, 50% overlap)
+  live in the registry entry's `inference` table. The weights are CC BY-NC 4.0.
+- Optional extra `[mini]` (`safetensors>=0.4`). Optional rather than core because every
+  other registry model is a pickled `.ckpt` and safetensors ships compiled wheels most
+  installs never need; loading a `.safetensors` file without it raises an install hint.
+- HiDolen's older V2 (46.8M) and original Mini-BS-RoFormer are not supported: V2 has
+  per-stem mask heads, biased layers and a different norm; the original uses another
+  config schema and no time compression.
+
 ## [0.2.0] - 2026-12-18
 
 ### Distribution

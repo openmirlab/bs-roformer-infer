@@ -210,6 +210,12 @@
       "checkpoint": "bs_roformer_revive3e.ckpt",
       "config": "revive_v3e_config.yaml",
       "category": "vocals"
+    },
+    "roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen": {
+      "name": "Roformer Model: BS Roformer | Mini V2.5 46M by HiDolen",
+      "checkpoint": "mini_bs_roformer_v2_5_46m.safetensors",
+      "config": "mini_bs_roformer_v2_5_46m_config.json",
+      "category": "four-stem"
     }
   }
 }
