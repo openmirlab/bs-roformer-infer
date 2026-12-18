@@ -449,7 +449,7 @@ class MiniBSRoformer(nn.Module):
         return wave.reshape(b, s, c, samples)
 
     @torch.no_grad()
-    def separate_track(self, config, mix: Tensor, device, first_chunk_time=None):
+    def separate_whole_track(self, config, mix: Tensor, device, first_chunk_time=None):
         """Whole-track separation with this model family's own chunking; returns (stems, chunk_time).
 
         The stem embeddings are pooled over a whole chunk, so output depends on where chunks

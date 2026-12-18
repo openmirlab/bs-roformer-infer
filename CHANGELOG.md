@@ -1,28 +1,47 @@
 # Changelog
 
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Mini-BS-RoFormer V2.5 (46.2M, HiDolen; `koidn/` is a byte-identical mirror) as
-  `roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen`: four stems (bass, drums, other,
-  vocals), loaded from the authors' `config.json` + `model.safetensors`. New module
-  `bs_roformer.mini_bs_roformer` is an independent MIT implementation (no authors' code);
-  on the same weights and audio its output is bit-identical (`torch.equal`) to the
-  authors' reference on CPU fp32, CUDA fp32 and CUDA bf16. Selected through registry
-  `variation = "mini"`; `.json` configs and `.safetensors` checkpoints are also detected for
-  explicit `--model_path/--config_path`. Inference settings (8 s chunk, 50% overlap)
-  live in the registry entry's `inference` table. The weights are CC BY-NC 4.0.
-- Mini-BS-RoFormer separates whole tracks with its own chunking (`MiniBSRoformer.separate_track`,
-  reached through `demix_track`) because its stems depend on chunk alignment: hop = chunk // 2,
-  zero-padded tail, chunk // 10 linear fades, no border reflection. Matches the authors'
-  `separate()` bit for bit on CPU fp32 (unfrozen parameters, batch 1). Other models are unchanged.
-- Optional extra `[mini]` (`safetensors>=0.4`). Optional rather than core because every
-  other registry model is a pickled `.ckpt` and safetensors ships compiled wheels most
-  installs never need; loading a `.safetensors` file without it raises an install hint.
-- HiDolen's older V2 (46.8M) and original Mini-BS-RoFormer are not supported: V2 has
-  per-stem mask heads, biased layers and a different norm; the original uses another
-  config schema and no time compression.
+- Ten checkpoints (34 -> 44 registry models):
+  - Jotapemj trombone (MIT).
+  - pymss Chinese FolkOpera HyperACE vocals (MIT).
+  - becruily delimit (CC-BY-NC-4.0; its chunk size is not a hop multiple, handled by the
+    0.2.0 istft fix).
+  - anvuew dereverb 8_256dim_8depth (GPL-3.0).
+  - Gabox karaoke IS and last BS-RoFormer, and Gabox Resurrection experimental (licence
+    none-stated).
+  - viperx ep_317, ep_368 and ep_937 from the Politrees mirror.
+
+  Each was downloaded (SHA-256 verified), strict-loaded and run on a 12 s excerpt on CUDA.
+- `load_checkpoint_state` unwraps full training checkpoints (`state`, `state_dict` or
+  `model_state_dict`) and strips `torch.compile` prefixes, as upstream ZFTurbo MSST does.
+- MrDense267 BS_Roformer_FNF2 (`model.ckpt` and `model_old.ckpt`, CC-BY-SA-4.0), which ship
+  as full training checkpoints; both strict-load and separate a 12 s excerpt on CUDA.
+- Mono models (`stereo: false`) are supported: each input channel is separated on its
+  own and the results are stacked back (identical channels run once), matching a
+  per-channel run of upstream MSST, which only accepts mono input for such models.
+- anvuew `dereverb_room` (GPL-3.0), a mono vocal room-reverb remover.
+- `roformer-model-bs-roformer-drumsep-ht-by-sucial`: Sucial's HT-RoFormer drum
+  separator (kick, snare, hihat, tom, cymbal, other), supported by a new,
+  independent `bs_roformer.ht_roformer.HTRoformer` (a BS-RoFormer spectral branch
+  plus a time-domain U-Net joined by cross-attention bridges). No author code is
+  included: the author's repository states no licence, so the model was written from
+  the architecture and only its state_dict key names are shared. Selected by registry
+  `variation = "ht_roformer"` or `--model_type ht_roformer`; unknown model keys raise
+  instead of being dropped. Pinned to Hugging Face commit `717af2b`; the weights
+  carry no stated licence and the author's README prohibits commercial use.
+  Output is bit-identical to the author's reference implementation on CPU fp32,
+  CUDA fp32 and CUDA autocast (RTX 4090, torch 2.9.1+cu128); see CLAUDE.md.
+- This model uses its author's whole-track chunking, owned by `HTRoformer.separate_track`
+  (`demix_track` delegates to it): chunks every `chunk // overlap` with the last one flush to
+  the end, linear fades on interior boundaries only, no reflect padding of the borders. The
+  stock MSST path differs at the clip edges and joins (about 12-27 dB SNR per stem on a 30 s
+  clip), while this path is bit-identical to the author's pipeline (CPU fp32, CUDA autocast).
+  Every other model keeps the unchanged MSST path.
+- The chunk length must be a multiple of 1024 for this model; `demix_track` checks
+  it, and reads the overlap count from `inference.overlap` when `num_overlap` is absent.
 
 ## [0.2.0] - 2026-12-18
 
