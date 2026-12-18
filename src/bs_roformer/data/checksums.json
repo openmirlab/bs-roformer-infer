@@ -357,6 +357,14 @@
     "drumsep_ht_roformer.yaml": {
       "sha256": "36e0989c6c6b2c08ff4ffded033b721decf0afb2ff7abc3226a1c415546f31e5",
       "size": 3255
+    },
+    "mini_bs_roformer_v2_5_46m.safetensors": {
+      "sha256": "0f173c42b871f849905db96c4197488b683e0398af4673b902e60dd347785180",
+      "size": 92409096
+    },
+    "mini_bs_roformer_v2_5_46m_config.json": {
+      "sha256": "5f228ea7ec785a3cc8b465b74aadc1cf1f62a94dbf3afe3c3dfde121ddc263ab",
+      "size": 2133
     }
   }
 }

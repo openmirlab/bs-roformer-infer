@@ -45,6 +45,8 @@ class BSModel:
     def default_sources(self) -> List[str]:
         if self.category == "mega-stem":
             return list(MVSep_MEGA_53_STEMS)
+        if self.variation == "mini":
+            return ["bass", "drums", "other", "vocals"]
         if self.category == "four-stem":
             return ["drums", "bass", "other", "vocals"]
         if self.category == "multi-stem":

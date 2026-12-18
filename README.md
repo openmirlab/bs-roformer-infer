@@ -98,6 +98,9 @@ pip install "bs-roformer-infer @ git+https://github.com/openmirlab/bs-roformer-i
 
 # Using UV (recommended)
 uv pip install "bs-roformer-infer @ git+https://github.com/openmirlab/bs-roformer-infer.git"
+
+# Mini-BS-RoFormer checkpoints are .safetensors files: add the optional extra
+pip install "bs-roformer-infer[mini] @ git+https://github.com/openmirlab/bs-roformer-infer.git"
 ```
 
 ## Quick Start
@@ -240,6 +243,7 @@ print(DEFAULT_MODEL)  # "roformer-model-bs-roformer-sw-by-jarredou"
 | **`roformer-model-bs-roformer-sw-by-jarredou`** | multi-stem | **Recommended** - 6-stem separation (vocals, drums, bass, guitar, piano, other) |
 | `roformer-model-bs-roformer-mvsep-mega-53-stems` | mega-stem | MVSep Mega 53-stem model by ZFTurbo; memory-heavy, upstream recommends at least 16GB VRAM |
 | `roformer-model-bs-roformer-musdb18hq-by-zfturbo` | four-stem | MUSDB18HQ 4-stem model from ZFTurbo's v1.0.12 release |
+| `roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen` | four-stem | Mini-BS-RoFormer V2.5 (46.2M) by HiDolen: bass, drums, other, vocals at 44.1 kHz, 8 s chunks. Needs the `[mini]` extra. **Weights are CC BY-NC 4.0 (non-commercial)** |
 | `roformer-model-bs-roformer-fno-instrumental-by-pcunwa` | instrumental | FNO instrumental checkpoint; uses a bundled minimal FNO1d mask-estimator variation |
 | `roformer-model-bs-roformer-drumsep-ht-by-sucial` | multi-stem | Drum separator: kick, snare, hihat, tom, cymbal, other (drums-only input); independent hybrid spectral/time-domain implementation, see below |
 | `roformer-model-bs-roformer-large-inst-by-pcunwa` | instrumental | Large-Inst instrumental checkpoint; adds four Transformer pairs inside the mask-estimator head |
@@ -295,6 +299,20 @@ boundaries only, no border padding) rather than the MSST path used by the other 
 only that reproduces the author's output exactly. Run it on drums-only audio; the chunk length (266240) must stay a multiple of 1024 and the
 model standardises the input itself, so do not add normalisation. The weights carry **no stated
 licence** and the author's README says they are **strictly prohibited for commercial use**.
+
+Mini-BS-RoFormer V2.5 (`variation = "mini"`) is a different network from the
+lucidrains-style trunk above (grouped-query attention, register tokens, learned time
+compression, probe pooling), so it has its own module,
+`src/bs_roformer/mini_bs_roformer.py`. Its registry entry pairs the authors' `config.json`
+with `model.safetensors` and carries the authors' inference settings (one 8 s training
+chunk, 50% overlap). It separates whole tracks with the authors' own chunking instead of
+the generic overlap-add, because its stems depend on where chunks fall. The module is an
+independent implementation, verified bit for bit against the authors' reference model on
+the same weights and audio, and contains none of the authors' code. The package code stays
+MIT; the downloaded weights keep their own **CC BY-NC 4.0** licence (mirror:
+`koidn/Mini-BS-RoFormer-V2.5-46.2M`, byte-identical). The older HiDolen V2 and original
+Mini-BS-RoFormer checkpoints are not supported: they use different architectures and config
+formats.
 
 > As of the 2026-07-12 re-audit, all registry entries have a live download
 > URL (see the availability note in [What This Project Will NEVER Bundle](#what-this-project-will-never-bundle)).
@@ -383,6 +401,8 @@ these mirrors:
 | Large-Inst by pcunwa (config) | `bs_large_v2_inst_config.yaml` (1,973 bytes) | <https://huggingface.co/pcunwa/BS-Roformer-Large-Inst/resolve/main/config.yaml> | `85d10906007df21ee48dbb86faa09205609274eb38ea224dce767e2844d0a934` |
 | Drumsep HT by Sucial | `drumsep_ht_roformer.ckpt` (746,878,931 bytes) | <https://huggingface.co/Sucial/drumsep-ht-roformer/resolve/717af2bab57222c354545bea8772961a4ade345b/drumsep_ht_roformer.ckpt> | `23e34eaffef9960df0ab7269aa219a80ddbd3acabf68c1cd868337dbe918b96f` |
 | Drumsep HT by Sucial (config) | `drumsep_ht_roformer.yaml` (3,255 bytes) | <https://huggingface.co/Sucial/drumsep-ht-roformer/resolve/717af2bab57222c354545bea8772961a4ade345b/drumsep_ht_roformer.yaml> | `36e0989c6c6b2c08ff4ffded033b721decf0afb2ff7abc3226a1c415546f31e5` |
+| Mini V2.5 46M by HiDolen | `mini_bs_roformer_v2_5_46m.safetensors` (92,409,096 bytes) | <https://huggingface.co/HiDolen/Mini-BS-RoFormer-V2.5-46.2M/resolve/7c9eaec2623374cdaacc199304fb56cbae3a42d5/model.safetensors> | `0f173c42b871f849905db96c4197488b683e0398af4673b902e60dd347785180` |
+| Mini V2.5 46M by HiDolen (config) | `mini_bs_roformer_v2_5_46m_config.json` (2,133 bytes) | <https://huggingface.co/HiDolen/Mini-BS-RoFormer-V2.5-46.2M/resolve/7c9eaec2623374cdaacc199304fb56cbae3a42d5/config.json> | `5f228ea7ec785a3cc8b465b74aadc1cf1f62a94dbf3afe3c3dfde121ddc263ab` |
 
 The Chorus/Male-Female-aufr33 config
 (`config_chorus_male_female_bs_roformer.yaml`) and the three Revive
@@ -442,6 +462,9 @@ uv run ruff check .    # lint
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
+
+Model weights keep the licences their authors chose; the MIT licence covers this package's
+code only. The Mini-BS-RoFormer V2.5 weights are CC BY-NC 4.0 (non-commercial use only).
 
 This project includes code and configurations adapted from:
 - **BS-RoFormer** (MIT) - Phil Wang

@@ -296,6 +296,12 @@
       "config": "drumsep_ht_roformer.yaml",
       "category": "multi-stem",
       "variation": "ht_roformer"
+    },
+    "roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen": {
+      "name": "Roformer Model: BS Roformer | Mini V2.5 46M by HiDolen",
+      "checkpoint": "mini_bs_roformer_v2_5_46m.safetensors",
+      "config": "mini_bs_roformer_v2_5_46m_config.json",
+      "category": "four-stem"
     }
   }
 }

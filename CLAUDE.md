@@ -78,6 +78,15 @@ Bundle").
   no reflect border padding); `demix_track` delegates to any model defining
   `separate_track`, so only this family leaves the MSST path (kept byte for byte for
   all others). The MSST path differs from the author's pipeline at edges and joins.
+
+- `src/bs_roformer/mini_bs_roformer.py` -- independent implementation of HiDolen's
+  Mini-BS-RoFormer V2.5 (registry `variation = "mini"`): GQA attention, register tokens,
+  learned time compression and probe-pooled stem embeddings, reading the authors'
+  `config.json` + `.safetensors`. It reuses no `bs_roformer.py` block, contains none of
+  the authors' (CC BY-NC 4.0) code, and its parameter names equal the safetensors keys so
+  loading is strict. `safetensors` is the optional `[mini]` extra; `load_safetensors`
+  raises an install hint without it. Chunk/overlap/stems come from the registry entry's
+  `inference` table because config.json records only the training chunk.
 - `backbone_variant = "value_residual"` enables the experimental learned
   value-residual trunk; standard models keep their original state layout.
 - `src/bs_roformer/model_registry.py` -- `BSModel` + `MODEL_REGISTRY`,
@@ -124,7 +133,7 @@ Bundle").
 
 ## Weights hosting (org constitution article 4)
 
-All 48 registry models download from third-party hosts at runtime; none are
+All 49 registry models download from third-party hosts at runtime; none are
 committed to this repo. Provenance has moved twice already, both discovered
 by outage rather than announcement:
 
@@ -204,6 +213,9 @@ Development below). Test files:
   access. Run explicitly before a release: `pytest -m network
   tests/test_weights_liveness.py -v`, or `python
   tools/check_weights_liveness.py` directly.
+- `tests/test_mini_bs_roformer.py` -- tiny-model forward/shape, strict safetensors round
+  trip, missing-dependency hint, selection and registry metadata, end-to-end `demix_track`.
+- `tests/test_mini_golden.py` -- Mini V2.5 real-weights golden digest (`realweights`).
 - `tests/test_pcunwa_coverage.py` -- locks the 16-checkpoint pcunwa inventory
   and its architecture variation metadata.
 - `tests/test_ht_roformer.py` -- tiny random-weight HTRoformer checks (shapes,
@@ -259,6 +271,30 @@ This package is inference-only. Its clean facade provides an explicit lifecycle 
 ## Distribution policy (2026-10-05)
 
 Install the current source from `https://github.com/openmirlab/bs-roformer-infer`. GitHub release workflows verify and build distributions but do not upload to PyPI. Existing PyPI versions, where any exist, are historical snapshots. Update installation examples to use Git when changing this package.
+
+## Mini-BS-RoFormer V2.5 (2026-12-18)
+
+- Parity: with identical weights and one 8 s chunk of real stereo audio, `MiniBSRoformer`
+  vs the authors' reference (transformers 5.27.1 `trust_remote_code`, torch 2.9.1, RTX 4090)
+  is bit-identical (`torch.equal`, max abs diff 0.0) on CPU fp32, CUDA fp32 and CUDA bf16.
+  Re-verify after touching the module: run the reference (CC BY-NC code, never copy it into
+  the repo) in a throwaway venv and compare `model(chunk)` with `torch.equal`.
+- Package precision path (fp32 weights, fp16 autocast, fp16 Linear storage) is finite and
+  within 45.7 dB SNR of the fp32 output; the authors' own bf16 run is only 18.4 dB from fp32.
+- Chunking: the stems depend on chunk alignment (probe pooling over the whole chunk), so
+  `MiniBSRoformer.separate_whole_track` follows the authors' whole-clip scheme (chunk = configured
+  chunk, hop = chunk // 2, `gap_size` zero edges plus linear fades of chunk // 10, tail
+  zero-padded to whole hops, weight-normalised sum). `demix_track` delegates to any model
+  that defines `separate_whole_track` (the full demix_track protocol); HTRoformer uses `separate_track`; every other model keeps the unchanged path.
+  Whole-clip vs the authors' `separate()` on a 30 s clip: CPU fp32 bit-identical when
+  parameters are not frozen and their batch_size is 1. Their batch_size=2 differs by ~5e-7
+  (a different kernel shape per batch; the model itself is bit-identical at batch 2).
+  `prepare_model_for_inference` freezes parameters, which selects different CPU kernels:
+  session output then differs by at most 2.4e-7. CUDA bf16 (non-autocast) is bit-identical
+  to theirs at batch 1; the package's fp16 autocast path is 65-70 dB from their CUDA fp32.
+- Realweights golden: `tests/test_mini_golden.py` (`pytest -m realweights`, needs the
+  checkpoint in `$BS_ROFORMER_MODELS_PATH` and `safetensors`).
+- Not supported: HiDolen V2-46.8M and Mini-BS-RoFormer (different architectures/config).
 
 ## Memory changes (2026-12-18, issue 11)
 

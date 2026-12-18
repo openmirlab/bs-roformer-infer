@@ -18,7 +18,8 @@ Its autocast is scoped to CUDA explicitly: the old torch.cuda.amp.autocast() cal
 self-disabled off CUDA anyway, and keeping mixed precision away from the CPU and
 MPS paths stops the device choice from quietly changing numerical output.
 
-Reads: .bs_roformer.BSRoformer, .ht_roformer.HTRoformer, torch, contextlib.nullcontext
+Reads: .bs_roformer.BSRoformer, .ht_roformer.HTRoformer, .mini_bs_roformer (lazy: MiniBSRoformer,
+load_safetensors), torch, contextlib.nullcontext
 """
 
 import time
@@ -31,7 +32,13 @@ import torch.nn as nn
 
 
 def load_checkpoint_state(path, *, map_location="cpu"):
-    """Load published BS-RoFormer checkpoints with small compatibility cleanup."""
+    """Load published BS-RoFormer checkpoints with small compatibility cleanup.
+
+    `.safetensors` files (Mini-BS-RoFormer) are read tensor-by-tensor to the CPU through
+    the optional `safetensors` package; everything else is a pickled torch checkpoint."""
+    if str(path).lower().endswith(".safetensors"):
+        from .mini_bs_roformer import load_safetensors
+        return load_safetensors(path)
     with torch.serialization.safe_globals([torch._C._nn.gelu]):
         state = torch.load(path, map_location=map_location)
     if isinstance(state, dict):
@@ -74,6 +81,9 @@ def get_model_from_config(model_type, config, *, model_variation=None):
     # a hand-written config can select it with model_type "ht_roformer" instead.
     if model_type == 'ht_roformer' or model_variation == 'ht_roformer':
         return _build_ht_roformer(config)
+    if model_type == 'bs_roformer' and model_variation == "mini":
+        from .mini_bs_roformer import MiniBSRoformer
+        return MiniBSRoformer.from_config(dict(config.model))
     if model_type == 'bs_roformer':
         from . import BSRoformer
         model_config = dict(config.model)
@@ -246,6 +256,12 @@ def demix_track(config, model, mix, device, first_chunk_time=None):
     multiple = getattr(getattr(model, "module", model), "length_multiple", 1)
     if C % multiple:
         raise ValueError(f"chunk_size {C} must be a multiple of {multiple} for this model")
+    # Model families that publish their own chunking leave the MSST path below:
+    # Mini-BS-RoFormer owns the whole call (its own precision policy), HTRoformer supplies
+    # only the chunk loop and shares the wrapper.
+    whole_track = getattr(getattr(model, "module", model), "separate_whole_track", None)
+    if whole_track is not None:
+        return whole_track(config, mix, device, first_chunk_time)
     separate_track = getattr(getattr(model, "module", model), "separate_track", None)
     if separate_track is not None:
         return _demix_with_model_chunking(config, separate_track, mix, device, C, N)
