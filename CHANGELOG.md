@@ -8,6 +8,17 @@
 
 ## Unreleased
 
+### Changed
+
+- GPU memory no longer grows with input length: `demix_track` keeps the mixture,
+  the accumulated outputs and a single 1-D weight sum on the CPU, sending only the
+  current chunk to the GPU. Peak GPU memory for the default SW model fell from
+  4.29 to 2.15 GB on a 5-minute input and from 13.26 to 2.15 GB on a 30-minute
+  input (RTX 4090). Outputs are bit-identical.
+- On CUDA, standard BS-RoFormer models store Linear weights in fp16 (autocast
+  casts them anyway) and freeze parameters; FNO/HyperACE/Large-Inst/Siamese
+  families keep fp32 weights.
+
 ### Corrected
 
 - Corrected the default BS-RoFormer-SW checkpoint metadata: the weight license

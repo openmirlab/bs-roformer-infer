@@ -49,6 +49,13 @@ def test_session_lifecycle_cache_resolver_and_cuda_forwarding(monkeypatch, tmp_p
         def eval(self):
             return self
 
+        def requires_grad_(self, _flag):
+            seen["frozen"] = not _flag
+            return self
+
+        def modules(self):
+            return iter(())
+
         def cpu(self):
             return self
 

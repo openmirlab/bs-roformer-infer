@@ -134,6 +134,27 @@ This package is Torch/CUDA/CPU only. Apple Silicon (MPS) and MLX support were
 removed before release (org decision 2026-09-14, out of scope for openmirlab);
 `device="mps"` raises a clear `ValueError` naming why.
 
+## Memory
+
+GPU memory does not grow with input length. Each chunk is moved to the GPU on
+its own, and its weighted output is accumulated on the CPU. On CUDA the
+standard BS-RoFormer models also store their Linear weights in fp16, the
+precision autocast already casts them to, and freeze their parameters so
+autocast keeps no cached weight copies. Outputs are bit-identical to the
+previous behaviour.
+
+Measured with the default SW model on an RTX 4090 (torch 2.9.1+cu128):
+
+| Input length | Peak GPU memory before | Peak GPU memory now |
+|---|---:|---:|
+| 5 minutes | 4.29 GB | 2.15 GB |
+| 30 minutes | 13.26 GB | 2.15 GB |
+
+Processing time is unchanged. Host RAM still grows with length, because the
+separated stems are returned in memory: about 11.7 GB at 30 minutes for six
+stems, roughly 1 GB more than before. Model families with deliberately fp32
+regions (FNO, HyperACE, Large-Inst, Siamese) keep fp32 weights.
+
 ## Lifecycle
 
 `BSRoformerSession.release()` permits a later reload, while `close()` is terminal.
