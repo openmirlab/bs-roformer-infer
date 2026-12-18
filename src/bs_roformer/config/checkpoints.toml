@@ -1045,3 +1045,25 @@ size = 2769
 # cand 8 | INCOMPATIBLE | strict-load OK (model=920 ckpt=920 missing=0 unexpected=0 mismatch=0) | chunk 384000 hop 512
 # reason: mono model (stereo: false); demix_track/run_folder always feed 2 channels so BSRoformer.forward asserts channels == 1 (reproduced with random weights)
 # note: dropped at default (harmless): skip_connection=False
+
+[models.roformer-model-bs-roformer-dereverb-room-by-anvuew]
+name = "Roformer Model: BS Roformer | De-Reverb Room (mono) by anvuew SDR 13.7432"
+category = "dereverb"
+license = "gpl-3.0"
+provenance = "anvuew/dereverb_room Hugging Face repository"
+source_revision = "0b85f5b80b7f779b2dfe80f33a1b35b38af9376d"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-dereverb-room-by-anvuew.artifacts]]
+kind = "checkpoint"
+name = "dereverb_room_anvuew_sdr_13.7432.ckpt"
+url = "https://huggingface.co/anvuew/dereverb_room/resolve/0b85f5b80b7f779b2dfe80f33a1b35b38af9376d/dereverb_room_anvuew_sdr_13.7432.ckpt"
+sha256 = "2edec521f09e26341c1923dc82c8c52dbc86478b42b9999f679535743c970cb3"
+size = 118128452
+
+[[models.roformer-model-bs-roformer-dereverb-room-by-anvuew.artifacts]]
+kind = "config"
+name = "dereverb_room_anvuew.yaml"
+url = "https://huggingface.co/anvuew/dereverb_room/resolve/0b85f5b80b7f779b2dfe80f33a1b35b38af9376d/dereverb_room_anvuew.yaml"
+sha256 = "c37e3039521d79cd1daff129857f69fa80c6a1f383a0fe8cda757f2dfc5032f8"
+size = 1991

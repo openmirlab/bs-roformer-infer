@@ -341,6 +341,14 @@
     "model_old.ckpt": {
       "sha256": "68fc57602b0189182d075655ac1ec0d62f997a96ee761158aaf7ab43e4157b5c",
       "size": 613687801
+    },
+    "dereverb_room_anvuew_sdr_13.7432.ckpt": {
+      "sha256": "2edec521f09e26341c1923dc82c8c52dbc86478b42b9999f679535743c970cb3",
+      "size": 118128452
+    },
+    "dereverb_room_anvuew.yaml": {
+      "sha256": "c37e3039521d79cd1daff129857f69fa80c6a1f383a0fe8cda757f2dfc5032f8",
+      "size": 1991
     }
   }
 }

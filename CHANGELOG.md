@@ -19,6 +19,10 @@
   `model_state_dict`) and strips `torch.compile` prefixes, as upstream ZFTurbo MSST does.
 - MrDense267 BS_Roformer_FNF2 (`model.ckpt` and `model_old.ckpt`, CC-BY-SA-4.0), which ship
   as full training checkpoints; both strict-load and separate a 12 s excerpt on CUDA.
+- Mono models (`stereo: false`) are supported: each input channel is separated on its
+  own and the results are stacked back (identical channels run once), matching a
+  per-channel run of upstream MSST, which only accepts mono input for such models.
+- anvuew `dereverb_room` (GPL-3.0), a mono vocal room-reverb remover.
 
 ## [0.2.0] - 2026-12-18
 
