@@ -329,6 +329,18 @@
     "BS_ResurrectioN.ckpt": {
       "sha256": "d28b3a422531e1ca482d29302a5b67614eb45c09d72ce954258011ce24ef0919",
       "size": 204483033
+    },
+    "model.ckpt": {
+      "sha256": "1c63cb63a8d6b2996470b612ab83b4ed353518b95819bc3772ecd77577803313",
+      "size": 613634277
+    },
+    "config.yaml": {
+      "sha256": "ab4b6aeb74641fe2cb08d85e11db136015435babd95962f40577a95d184e221d",
+      "size": 2769
+    },
+    "model_old.ckpt": {
+      "sha256": "68fc57602b0189182d075655ac1ec0d62f997a96ee761158aaf7ab43e4157b5c",
+      "size": 613687801
     }
   }
 }

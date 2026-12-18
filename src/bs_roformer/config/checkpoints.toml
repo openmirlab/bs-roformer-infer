@@ -993,3 +993,55 @@ name = "BS-Roformer-Resurrection-Inst-Config.yaml"
 url = "https://huggingface.co/pcunwa/BS-Roformer-Resurrection/resolve/8fc1a62f765e3e738db8394d7e87e379acc4c675/BS-Roformer-Resurrection-Inst-Config.yaml"
 sha256 = "0c67e988e1d608a4d3414f602dd3593ec927913c60618d1ff981baec40455cb0"
 size = 2632
+
+[models.roformer-model-bs-roformer-fnf2-by-mrdense267]
+name = "Roformer Model: BS Roformer | FNF2 by MrDense267"
+category = "vocals"
+license = "cc-by-sa-4.0"
+provenance = "MrDense267/BS_Roformer_FNF2 Hugging Face repository (full training checkpoint, model weights under model_state_dict)"
+source_revision = "e0c151b7056b05f7713d695229583cd470d76ed8"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-fnf2-by-mrdense267.artifacts]]
+kind = "checkpoint"
+name = "model.ckpt"
+url = "https://huggingface.co/MrDense267/BS_Roformer_FNF2/resolve/e0c151b7056b05f7713d695229583cd470d76ed8/model.ckpt"
+sha256 = "1c63cb63a8d6b2996470b612ab83b4ed353518b95819bc3772ecd77577803313"
+size = 613634277
+
+[[models.roformer-model-bs-roformer-fnf2-by-mrdense267.artifacts]]
+kind = "config"
+name = "config.yaml"
+url = "https://huggingface.co/MrDense267/BS_Roformer_FNF2/resolve/e0c151b7056b05f7713d695229583cd470d76ed8/config.yaml"
+sha256 = "ab4b6aeb74641fe2cb08d85e11db136015435babd95962f40577a95d184e221d"
+size = 2769
+
+# cand 6 | INCOMPATIBLE | strict-load OK (model=699 ckpt=699 missing=0 unexpected=0 mismatch=0) | chunk 65536 hop 512
+# reason: ckpt is a full training checkpoint (WRAPPED:epoch,optimizer_name,optimizer_state_dict,scheduler_state_dict,best_metric,all_metrics,all_losses,model_state_dict); weights nested under model_state_dict; load_checkpoint_state() returns the wrapper and load_state_dict() rejects it
+# note: dropped at default (harmless): skip_connection=False
+
+[models.roformer-model-bs-roformer-fnf2-old-by-mrdense267]
+name = "Roformer Model: BS Roformer | FNF2 (old) by MrDense267"
+category = "vocals"
+license = "cc-by-sa-4.0"
+provenance = "MrDense267/BS_Roformer_FNF2 Hugging Face repository (full training checkpoint, model weights under model_state_dict)"
+source_revision = "e0c151b7056b05f7713d695229583cd470d76ed8"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-fnf2-old-by-mrdense267.artifacts]]
+kind = "checkpoint"
+name = "model_old.ckpt"
+url = "https://huggingface.co/MrDense267/BS_Roformer_FNF2/resolve/e0c151b7056b05f7713d695229583cd470d76ed8/model_old.ckpt"
+sha256 = "68fc57602b0189182d075655ac1ec0d62f997a96ee761158aaf7ab43e4157b5c"
+size = 613687801
+
+[[models.roformer-model-bs-roformer-fnf2-old-by-mrdense267.artifacts]]
+kind = "config"
+name = "config.yaml"
+url = "https://huggingface.co/MrDense267/BS_Roformer_FNF2/resolve/e0c151b7056b05f7713d695229583cd470d76ed8/config.yaml"
+sha256 = "ab4b6aeb74641fe2cb08d85e11db136015435babd95962f40577a95d184e221d"
+size = 2769
+
+# cand 8 | INCOMPATIBLE | strict-load OK (model=920 ckpt=920 missing=0 unexpected=0 mismatch=0) | chunk 384000 hop 512
+# reason: mono model (stereo: false); demix_track/run_folder always feed 2 channels so BSRoformer.forward asserts channels == 1 (reproduced with random weights)
+# note: dropped at default (harmless): skip_connection=False

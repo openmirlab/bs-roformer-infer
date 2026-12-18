@@ -31,7 +31,14 @@ def load_checkpoint_state(path, *, map_location="cpu"):
     with torch.serialization.safe_globals([torch._C._nn.gelu]):
         state = torch.load(path, map_location=map_location)
     if isinstance(state, dict):
+        # Full training checkpoints keep the weights one level down; unwrap them the way
+        # upstream ZFTurbo MSST does (utils/model_utils.py), then drop torch.compile prefixes.
+        for key in ("state", "state_dict", "model_state_dict"):
+            if isinstance(state.get(key), dict):
+                state = state[key]
         state.pop("_metadata", None)
+        if any(k.startswith("_orig_mod.") for k in state):
+            state = {k.removeprefix("_orig_mod."): v for k, v in state.items()}
     return state
 
 

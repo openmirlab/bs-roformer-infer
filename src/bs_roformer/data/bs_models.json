@@ -271,6 +271,18 @@
       "checkpoint": "BS_ResurrectioN.ckpt",
       "config": "BS-Roformer-Resurrection-Inst-Config.yaml",
       "category": "instrumental"
+    },
+    "roformer-model-bs-roformer-fnf2-by-mrdense267": {
+      "name": "Roformer Model: BS Roformer | FNF2 by MrDense267",
+      "checkpoint": "model.ckpt",
+      "config": "config.yaml",
+      "category": "vocals"
+    },
+    "roformer-model-bs-roformer-fnf2-old-by-mrdense267": {
+      "name": "Roformer Model: BS Roformer | FNF2 (old) by MrDense267",
+      "checkpoint": "model_old.ckpt",
+      "config": "config.yaml",
+      "category": "vocals"
     }
   }
 }
