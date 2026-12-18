@@ -33,7 +33,17 @@
     "BS-Roformer-Resurrection.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Resurrection/resolve/8fc1a62f765e3e738db8394d7e87e379acc4c675/BS-Roformer-Resurrection.ckpt",
     "bs_roformer_revive.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/bs_roformer_revive.ckpt",
     "bs_roformer_revive2.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/bs_roformer_revive2.ckpt",
-    "bs_roformer_revive3e.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/bs_roformer_revive3e.ckpt"
+    "bs_roformer_revive3e.ckpt": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/bs_roformer_revive3e.ckpt",
+    "bs_roformer_trombone_viperx_v1.ckpt": "https://huggingface.co/Jotapemj/bs-roformer-trombone/resolve/b4e69ace31d85a9837cba1d20081d97d2d8dc8e6/bs_roformer_trombone_viperx_v1.ckpt",
+    "BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt": "https://huggingface.co/pymss-project/BS-Roformer-HyperACE-Chinese-FolkOpera/resolve/fdbdc4e61356d86c94533ec01732b75b52f24dcd/BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt",
+    "becruily_delimit.ckpt": "https://huggingface.co/becruily/bs-roformer-delimit/resolve/94ae15a5bd03dedca4bb30311d13448b717d6c66/becruily_delimit.ckpt",
+    "deverb_bs_roformer_8_256dim_8depth.ckpt": "https://huggingface.co/anvuew/dereverb_bs_roformer/resolve/bd5c6b55a429b4b74ce85fe5dcb690cfe36d91ec/archive/deverb_bs_roformer_8_256dim_8depth.ckpt",
+    "bs_karaoke_gabox_IS.ckpt": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/bsroformers/bs_karaoke_gabox_IS.ckpt",
+    "last_bs_roformer.ckpt": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/bsroformers/last_bs_roformer.ckpt",
+    "model_bs_roformer_ep_317_sdr_12.9755.ckpt": "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/model_bs_roformer_ep_317_sdr_12.9755.ckpt",
+    "model_bs_roformer_ep_368_sdr_12.9628.ckpt": "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/model_bs_roformer_ep_368_sdr_12.9628.ckpt",
+    "model_bs_roformer_ep_937_sdr_10.5309.ckpt": "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/model_bs_roformer_ep_937_sdr_10.5309.ckpt",
+    "BS_ResurrectioN.ckpt": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/melbandroformers/experimental/BS_ResurrectioN.ckpt"
   },
   "configs": {
     "BS-Rofo-SW-Fixed.yaml": "https://huggingface.co/enerjazzer/BS-ROFO-SW-Fixed/resolve/main/BS-Rofo-SW-Fixed.yaml",
@@ -65,6 +75,14 @@
     "BS-Roformer-Resurrection-Config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Resurrection/resolve/8fc1a62f765e3e738db8394d7e87e379acc4c675/BS-Roformer-Resurrection-Config.yaml",
     "revive_config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/config.yaml",
     "revive_v2_config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/config.yaml",
-    "revive_v3e_config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/config.yaml"
+    "revive_v3e_config.yaml": "https://huggingface.co/pcunwa/BS-Roformer-Revive/resolve/3f912884cdf9cbe8549297ce465f86a38572236c/config.yaml",
+    "bs_roformer_trombone_viperx_v1.yaml": "https://huggingface.co/Jotapemj/bs-roformer-trombone/resolve/b4e69ace31d85a9837cba1d20081d97d2d8dc8e6/bs_roformer_trombone_viperx_v1.yaml",
+    "BS-Roformer-HyperACE-Chinese-FolkOpera.yaml": "https://huggingface.co/pymss-project/BS-Roformer-HyperACE-Chinese-FolkOpera/resolve/fdbdc4e61356d86c94533ec01732b75b52f24dcd/BS-Roformer-HyperACE-Chinese-FolkOpera.yaml",
+    "config_becruily_delimit.yaml": "https://huggingface.co/becruily/bs-roformer-delimit/resolve/94ae15a5bd03dedca4bb30311d13448b717d6c66/config_becruily_delimit.yaml",
+    "deverb_bs_roformer_8_256dim_8depth.yaml": "https://huggingface.co/anvuew/dereverb_bs_roformer/resolve/bd5c6b55a429b4b74ce85fe5dcb690cfe36d91ec/archive/deverb_bs_roformer_8_256dim_8depth.yaml",
+    "karaoke_bs_roformer.yaml": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/bsroformers/karaoke_bs_roformer.yaml",
+    "config_bs_roformer_ep_317_sdr_12.9755.yaml": "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/config_bs_roformer_ep_317_sdr_12.9755.yaml",
+    "config_bs_roformer_ep_368_sdr_12.9628.yaml": "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/config_bs_roformer_ep_368_sdr_12.9628.yaml",
+    "config_bs_roformer_ep_937_sdr_10.5309.yaml": "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/config_bs_roformer_ep_937_sdr_10.5309.yaml"
   }
 }

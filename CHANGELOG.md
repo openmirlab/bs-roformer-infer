@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Ten checkpoints (34 -> 44 registry models):
+  - Jotapemj trombone (MIT).
+  - pymss Chinese FolkOpera HyperACE vocals (MIT).
+  - becruily delimit (CC-BY-NC-4.0; its chunk size is not a hop multiple, handled by the
+    0.2.0 istft fix).
+  - anvuew dereverb 8_256dim_8depth (GPL-3.0).
+  - Gabox karaoke IS and last BS-RoFormer, and Gabox Resurrection experimental (licence
+    none-stated).
+  - viperx ep_317, ep_368 and ep_937 from the Politrees mirror.
+
+  Each was downloaded (SHA-256 verified), strict-loaded and run on a 12 s excerpt on CUDA.
+
 ## [0.2.0] - 2026-12-18
 
 ### Distribution
