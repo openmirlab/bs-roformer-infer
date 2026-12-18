@@ -258,6 +258,98 @@
       "sha256": "6b9d5fb6aeda6b0941f937e4e4883643e3187331ff403fb820c7aa6af4b02dbb",
       "size": 2382
     },
+    "bs_roformer_trombone_viperx_v1.ckpt": {
+      "sha256": "cdd79dcf44f9ce4bfb6c7c56fb48b71fa72d6cc2a3689c7f3c1aceff392f197d",
+      "size": 319750240
+    },
+    "bs_roformer_trombone_viperx_v1.yaml": {
+      "sha256": "38804eab759bc8926fc02657b7cf7927d1546baeabf18cdcb4c8187fc33f7939",
+      "size": 1869
+    },
+    "BS-Roformer-HyperACE-Chinese-FolkOpera.ckpt": {
+      "sha256": "69ee40e6121255cbe87e958d8294f302fe6377dd2d4eff0fe629be270854ff88",
+      "size": 288551093
+    },
+    "BS-Roformer-HyperACE-Chinese-FolkOpera.yaml": {
+      "sha256": "033e57abee226a480ef410e0631b9fe00e8b7bc9a3bb5fe55659d0b43a238701",
+      "size": 1969
+    },
+    "becruily_delimit.ckpt": {
+      "sha256": "c10473cc54c18d525f0514ff63dad57a47a65f26c89d7a2f262e9c61a2129d82",
+      "size": 102323090
+    },
+    "config_becruily_delimit.yaml": {
+      "sha256": "2079f6e6a61c9bd442c9802e1cc17c4d6ffd6fa90f9e44da8930b884da2c576b",
+      "size": 887
+    },
+    "deverb_bs_roformer_8_256dim_8depth.ckpt": {
+      "sha256": "ee204fc59fa4111674536d47bd1ef3759acb9f7cf5a759ec4b867a828bb76c64",
+      "size": 170770820
+    },
+    "deverb_bs_roformer_8_256dim_8depth.yaml": {
+      "sha256": "8a7a2e058bf21c73ae6e08301808c8de18cf113c343ede836a290d26e83af283",
+      "size": 2357
+    },
+    "bs_karaoke_gabox_IS.ckpt": {
+      "sha256": "db8357825398d4231031ad1ab4aa12a94bcaad8d67e8ce5e4b3c5b48fdee1d4f",
+      "size": 204483448
+    },
+    "karaoke_bs_roformer.yaml": {
+      "sha256": "ee6ce776404db78dc115179a9f5ca67c06dd379fbd2611890f3637a3caa14b7c",
+      "size": 1999
+    },
+    "last_bs_roformer.ckpt": {
+      "sha256": "028ea94e354218fb4218b76233834a82e281661bcb6e613f6d04a7173b6455eb",
+      "size": 204483448
+    },
+    "model_bs_roformer_ep_317_sdr_12.9755.ckpt": {
+      "sha256": "5b84f37e8d444c8cb30c79d77f613a41c05868ff9c9ac6c7049c00aefae115aa",
+      "size": 639331213
+    },
+    "config_bs_roformer_ep_317_sdr_12.9755.yaml": {
+      "sha256": "2bfdd16c656bd9519aba757cc4f8834b7ede675eb1e00ec4772d74ae1c41af7f",
+      "size": 2273
+    },
+    "model_bs_roformer_ep_368_sdr_12.9628.ckpt": {
+      "sha256": "f6c94864adfb73bbb0ca58ec14d58dd0b364549e9fb61433ae51916f3e2f8d0b",
+      "size": 639317465
+    },
+    "config_bs_roformer_ep_368_sdr_12.9628.yaml": {
+      "sha256": "aea599b3f9bd4892a9c6bf5ac7c44787d3c99f717903d16054702665d477c86b",
+      "size": 2274
+    },
+    "model_bs_roformer_ep_937_sdr_10.5309.ckpt": {
+      "sha256": "a2e825a03bc908cb04dbd88eddeefbf5147dd1cf1f95cebf453d9dbfabec494b",
+      "size": 393068365
+    },
+    "config_bs_roformer_ep_937_sdr_10.5309.yaml": {
+      "sha256": "302b6cee54adf39743b097b145ad4f64c37f3bd31b84791da32f963fb3692d04",
+      "size": 2368
+    },
+    "BS_ResurrectioN.ckpt": {
+      "sha256": "d28b3a422531e1ca482d29302a5b67614eb45c09d72ce954258011ce24ef0919",
+      "size": 204483033
+    },
+    "model.ckpt": {
+      "sha256": "1c63cb63a8d6b2996470b612ab83b4ed353518b95819bc3772ecd77577803313",
+      "size": 613634277
+    },
+    "config.yaml": {
+      "sha256": "ab4b6aeb74641fe2cb08d85e11db136015435babd95962f40577a95d184e221d",
+      "size": 2769
+    },
+    "model_old.ckpt": {
+      "sha256": "68fc57602b0189182d075655ac1ec0d62f997a96ee761158aaf7ab43e4157b5c",
+      "size": 613687801
+    },
+    "dereverb_room_anvuew_sdr_13.7432.ckpt": {
+      "sha256": "2edec521f09e26341c1923dc82c8c52dbc86478b42b9999f679535743c970cb3",
+      "size": 118128452
+    },
+    "dereverb_room_anvuew.yaml": {
+      "sha256": "c37e3039521d79cd1daff129857f69fa80c6a1f383a0fe8cda757f2dfc5032f8",
+      "size": 1991
+    },
     "drumsep_ht_roformer.ckpt": {
       "sha256": "23e34eaffef9960df0ab7269aa219a80ddbd3acabf68c1cd868337dbe918b96f",
       "size": 746878931

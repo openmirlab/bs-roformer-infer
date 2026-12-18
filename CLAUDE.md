@@ -124,7 +124,7 @@ Bundle").
 
 ## Weights hosting (org constitution article 4)
 
-All 35 registry models download from third-party hosts at runtime; none are
+All 48 registry models download from third-party hosts at runtime; none are
 committed to this repo. Provenance has moved twice already, both discovered
 by outage rather than announcement:
 

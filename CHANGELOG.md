@@ -4,6 +4,25 @@
 
 ### Added
 
+- Ten checkpoints (34 -> 44 registry models):
+  - Jotapemj trombone (MIT).
+  - pymss Chinese FolkOpera HyperACE vocals (MIT).
+  - becruily delimit (CC-BY-NC-4.0; its chunk size is not a hop multiple, handled by the
+    0.2.0 istft fix).
+  - anvuew dereverb 8_256dim_8depth (GPL-3.0).
+  - Gabox karaoke IS and last BS-RoFormer, and Gabox Resurrection experimental (licence
+    none-stated).
+  - viperx ep_317, ep_368 and ep_937 from the Politrees mirror.
+
+  Each was downloaded (SHA-256 verified), strict-loaded and run on a 12 s excerpt on CUDA.
+- `load_checkpoint_state` unwraps full training checkpoints (`state`, `state_dict` or
+  `model_state_dict`) and strips `torch.compile` prefixes, as upstream ZFTurbo MSST does.
+- MrDense267 BS_Roformer_FNF2 (`model.ckpt` and `model_old.ckpt`, CC-BY-SA-4.0), which ship
+  as full training checkpoints; both strict-load and separate a 12 s excerpt on CUDA.
+- Mono models (`stereo: false`) are supported: each input channel is separated on its
+  own and the results are stacked back (identical channels run once), matching a
+  per-channel run of upstream MSST, which only accepts mono input for such models.
+- anvuew `dereverb_room` (GPL-3.0), a mono vocal room-reverb remover.
 - `roformer-model-bs-roformer-drumsep-ht-by-sucial`: Sucial's HT-RoFormer drum
   separator (kick, snare, hihat, tom, cymbal, other), supported by a new,
   independent `bs_roformer.ht_roformer.HTRoformer` (a BS-RoFormer spectral branch
