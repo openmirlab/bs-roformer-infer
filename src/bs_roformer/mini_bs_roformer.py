@@ -16,10 +16,13 @@ Reads: torch, json, ml_collections (config dict only), safetensors (lazy, option
 from __future__ import annotations
 
 import json
+import time
+from contextlib import nullcontext
 from dataclasses import dataclass, fields
 from pathlib import Path
 from typing import Any, Mapping
 
+import numpy as np
 import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
@@ -444,6 +447,52 @@ class MiniBSRoformer(nn.Module):
                 normalized=False, return_complex=False, length=samples,
             )
         return wave.reshape(b, s, c, samples)
+
+    @torch.no_grad()
+    def separate_track(self, config, mix: Tensor, device, first_chunk_time=None):
+        """Whole-track separation with this model family's own chunking; returns (stems, chunk_time).
+
+        The stem embeddings are pooled over a whole chunk, so output depends on where chunks
+        start. The authors' scheme is therefore followed rather than the generic overlap-add
+        of `demix_track`: chunk = the configured chunk, hop = chunk // num_overlap (half a
+        chunk by default), the tail zero-padded to a whole number of hops, a window that is
+        zero for `gap_size` samples at each edge and fades linearly over chunk // 10, and a
+        weight-normalised sum. Chunks visit the device one at a time; sums stay on the CPU.
+        """
+        chunk = int(config.inference.chunk_size)
+        hop = chunk // int(config.inference.num_overlap)
+        gap = int(getattr(config.inference, "gap_size", 0))
+        fade = chunk // 10
+        length = mix.shape[-1]
+        count = -(-max(length - chunk, 0) // hop) + 1
+        total = (count - 1) * hop + chunk
+
+        window = torch.ones(chunk - 2 * gap)
+        window[:fade] = torch.linspace(0, 1, fade)
+        window[-fade:] = torch.linspace(1, 0, fade)
+        window = F.pad(window, (gap, gap))
+
+        padded = F.pad(mix.cpu().float().contiguous(), (0, total - length)).contiguous()  # layout-independent
+        stems = torch.zeros(self.cfg.num_stems, padded.shape[0], total)
+        weight = torch.zeros(total)
+        # fp16 autocast only for fp32-parameter models on CUDA; a model already converted to
+        # bf16 (the authors' precision) runs as it is
+        use_amp = torch.device(device).type == "cuda" and next(self.parameters()).dtype == torch.float32
+        amp = torch.autocast(device_type="cuda") if use_amp else nullcontext()
+        chunk_time = first_chunk_time
+        with amp:
+            for i in range(count):
+                start = i * hop
+                tick = time.time()
+                out = self(padded[None, :, start:start + chunk].to(device))[0].float().cpu()
+                if chunk_time is None:
+                    chunk_time = time.time() - tick
+                stems[..., start:start + chunk] += out * window
+                weight[start:start + chunk] += window
+        result = (stems / weight.clamp_min(1e-8))[..., :length].numpy()
+        np.nan_to_num(result, copy=False, nan=0.0)
+        names = list(config.training.instruments)
+        return dict(zip(names, result)), chunk_time
 
 
 # ---------------------------------------------------------------------------------------

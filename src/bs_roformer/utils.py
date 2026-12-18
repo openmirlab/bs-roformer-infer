@@ -157,6 +157,11 @@ def _apply_row_groups(model):
 
 
 def demix_track(config, model, mix, device, first_chunk_time=None):
+    # Model families that depend on chunk alignment (Mini-BS-RoFormer) own their chunking;
+    # every other model takes the generic overlap-add below, unchanged.
+    own_chunking = getattr(model, "separate_track", None)
+    if own_chunking is not None:
+        return own_chunking(config, mix, device, first_chunk_time)
     # chunk_size moved between config sections across upstream config versions.
     if hasattr(config.inference, "chunk_size"):
         C = config.inference.chunk_size

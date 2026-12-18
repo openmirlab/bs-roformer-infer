@@ -241,9 +241,17 @@ Install the current source from `https://github.com/openmirlab/bs-roformer-infer
   the repo) in a throwaway venv and compare `model(chunk)` with `torch.equal`.
 - Package precision path (fp32 weights, fp16 autocast, fp16 Linear storage) is finite and
   within 45.7 dB SNR of the fp32 output; the authors' own bf16 run is only 18.4 dB from fp32.
-- `demix_track` is not the authors' chunker (it reflect-pads a border, so chunk phase
-  differs; stems depend on chunk alignment via probe pooling). With the authors' chunking
-  our model matches their `separate()` to 7.7e-7.
+- Chunking: the stems depend on chunk alignment (probe pooling over the whole chunk), so
+  `MiniBSRoformer.separate_track` follows the authors' whole-clip scheme (chunk = configured
+  chunk, hop = chunk // 2, `gap_size` zero edges plus linear fades of chunk // 10, tail
+  zero-padded to whole hops, weight-normalised sum). `demix_track` delegates to any model
+  that defines `separate_track`; every other model keeps the unchanged path.
+  Whole-clip vs the authors' `separate()` on a 30 s clip: CPU fp32 bit-identical when
+  parameters are not frozen and their batch_size is 1. Their batch_size=2 differs by ~5e-7
+  (a different kernel shape per batch; the model itself is bit-identical at batch 2).
+  `prepare_model_for_inference` freezes parameters, which selects different CPU kernels:
+  session output then differs by at most 2.4e-7. CUDA bf16 (non-autocast) is bit-identical
+  to theirs at batch 1; the package's fp16 autocast path is 65-70 dB from their CUDA fp32.
 - Realweights golden: `tests/test_mini_golden.py` (`pytest -m realweights`, needs the
   checkpoint in `$BS_ROFORMER_MODELS_PATH` and `safetensors`).
 - Not supported: HiDolen V2-46.8M and Mini-BS-RoFormer (different architectures/config).

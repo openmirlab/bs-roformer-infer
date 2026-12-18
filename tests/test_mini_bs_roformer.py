@@ -184,3 +184,48 @@ def load_mini_config_from_dict(raw):
         "training": {"instruments": ["bass", "drums", "other", "vocals"], "target_instrument": None},
         "inference": {"chunk_size": raw["wave_chunk_size"], "num_overlap": 2},
     })
+
+
+def _reference_separation(model, mix, chunk, gap, ntail=None):
+    """Straightforward restatement of the whole-track rule, written for this test only.
+
+    hop = chunk // 2; fade = chunk // 10 on each side inside `gap` zero samples; zero-pad
+    the tail to a whole number of hops; weight-normalised sum of per-chunk outputs.
+    """
+    hop, fade = chunk // 2, chunk // 10
+    length = mix.shape[-1]
+    count = 1
+    while (count - 1) * hop + chunk < length:
+        count += 1
+    total = (count - 1) * hop + chunk
+    wave = torch.cat([mix, torch.zeros(mix.shape[0], total - length)], dim=-1)
+    win = torch.zeros(chunk)
+    for k in range(chunk - 2 * gap):
+        v = 1.0
+        if k < fade:
+            v = k / (fade - 1)
+        if k >= chunk - 2 * gap - fade:
+            v = (chunk - 2 * gap - 1 - k) / (fade - 1)
+        win[gap + k] = v
+    acc = torch.zeros(4, mix.shape[0], total)
+    wsum = torch.zeros(total)
+    for i in range(count):
+        part = wave[:, i * hop:i * hop + chunk]
+        with torch.no_grad():
+            acc[..., i * hop:i * hop + chunk] += model(part[None])[0] * win
+        wsum[i * hop:i * hop + chunk] += win
+    return (acc / wsum.clamp_min(1e-8))[..., :length]
+
+
+@pytest.mark.parametrize("gap", [0, 100])
+@pytest.mark.parametrize("length", [1600, 2500, 4001])
+def test_whole_track_follows_the_family_chunking(gap, length):
+    model = _tiny()
+    config = load_mini_config_from_dict(TINY)
+    config.inference.gap_size = gap
+    mix = torch.randn(2, length)
+    stems, _ = demix_track(config, model, mix, "cpu")
+    got = torch.from_numpy(torch.stack([torch.as_tensor(stems[k]) for k in stems]).numpy())
+    want = _reference_separation(model, mix, TINY["wave_chunk_size"], gap)
+    assert got.shape == want.shape == (4, 2, length)
+    assert torch.allclose(got, want, atol=1e-6, rtol=0)

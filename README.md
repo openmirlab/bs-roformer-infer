@@ -292,7 +292,7 @@ lucidrains-style trunk above (grouped-query attention, register tokens, learned 
 compression, probe pooling), so it has its own module,
 `src/bs_roformer/mini_bs_roformer.py`. Its registry entry pairs the authors' `config.json`
 with `model.safetensors` and carries the authors' inference settings (one 8 s training
-chunk, 50% overlap). It is an independent implementation: written for this package,
+chunk, 50% overlap) and separates whole tracks with the authors' own chunking rather than the generic overlap-add, because its stems depend on where chunks start. It is an independent implementation: written for this package,
 verified bit-for-bit against the authors' reference model on the same weights and audio,
 and containing none of the authors' code. The package code stays MIT; the downloaded
 weights keep their own **CC BY-NC 4.0** licence (mirror: `koidn/Mini-BS-RoFormer-V2.5-46.2M`,

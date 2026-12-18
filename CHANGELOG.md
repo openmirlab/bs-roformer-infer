@@ -13,6 +13,10 @@
   `variation = "mini"`; `.json` configs and `.safetensors` checkpoints are also detected for
   explicit `--model_path/--config_path`. Inference settings (8 s chunk, 50% overlap)
   live in the registry entry's `inference` table. The weights are CC BY-NC 4.0.
+- Mini-BS-RoFormer separates whole tracks with its own chunking (`MiniBSRoformer.separate_track`,
+  reached through `demix_track`) because its stems depend on chunk alignment: hop = chunk // 2,
+  zero-padded tail, chunk // 10 linear fades, no border reflection. Matches the authors'
+  `separate()` bit for bit on CPU fp32 (unfrozen parameters, batch 1). Other models are unchanged.
 - Optional extra `[mini]` (`safetensors>=0.4`). Optional rather than core because every
   other registry model is a pickled `.ckpt` and safetensors ships compiled wheels most
   installs never need; loading a `.safetensors` file without it raises an install hint.
