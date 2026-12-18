@@ -1,0 +1,35 @@
+{
+  "checkpoint_sha256": "23e34eaffef9960df0ab7269aa219a80ddbd3acabf68c1cd868337dbe918b96f",
+  "config_sha256": "36e0989c6c6b2c08ff4ffded033b721decf0afb2ff7abc3226a1c415546f31e5",
+  "torch": "2.9.1+cu128",
+  "cuda_device": "NVIDIA GeForce RTX 4090",
+  "cuda_capability": [
+    8,
+    9
+  ],
+  "seed": 12345,
+  "sample_rate": 44100,
+  "waveform_shape": [
+    1,
+    2,
+    16384
+  ],
+  "output_shape": [
+    1,
+    6,
+    2,
+    16384
+  ],
+  "digest_algorithm": "sha256 over the C-contiguous little-endian float32 bytes of the model output",
+  "recorded_from": "this package, after output was verified bit-identical to the author reference implementation (reference run on the same input at record time)",
+  "outputs": {
+    "fp32": {
+      "sha256": "0f2b43355a55ff6e9d73dcc44b9bc17509b7e7e9520ecc88abc961ba5e4f3dd5",
+      "reference_equal": true
+    },
+    "amp": {
+      "sha256": "ccac2dea3752e3e646737213d2f33446a74f163013ac06c15165aba169528ca4",
+      "reference_equal": true
+    }
+  }
+}

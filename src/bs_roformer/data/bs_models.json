@@ -210,6 +210,13 @@
       "checkpoint": "bs_roformer_revive3e.ckpt",
       "config": "revive_v3e_config.yaml",
       "category": "vocals"
+    },
+    "roformer-model-bs-roformer-drumsep-ht-by-sucial": {
+      "name": "Roformer Model: BS Roformer | Drumsep HT by Sucial",
+      "checkpoint": "drumsep_ht_roformer.ckpt",
+      "config": "drumsep_ht_roformer.yaml",
+      "category": "multi-stem",
+      "variation": "ht_roformer"
     }
   }
 }

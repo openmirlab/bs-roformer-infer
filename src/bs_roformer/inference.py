@@ -21,7 +21,7 @@ registry metadata. `output_format` controls the written subtype/suffix
 `"wav_float32"` everywhere in this package so existing callers keep today's
 behavior unless they opt in.
 
-Reads: .utils (demix_track, get_model_from_config, load_checkpoint_state, prepare_model_for_inference),
+Reads: .utils (chunk_geometry, demix_track, get_model_from_config, load_checkpoint_state, prepare_model_for_inference),
 .download (ensure_model_assets), .checkpoints (checkpoint_metadata),
 .model_registry (DEFAULT_MODEL), yaml, ml_collections, torch
 """
@@ -46,7 +46,7 @@ from tqdm import tqdm
 from .checkpoints import checkpoint_metadata
 from .download import ensure_model_assets
 from .model_registry import DEFAULT_MODEL
-from .utils import demix_track, get_model_from_config, load_checkpoint_state, prepare_model_for_inference
+from .utils import chunk_geometry, demix_track, get_model_from_config, load_checkpoint_state, prepare_model_for_inference
 
 
 class SafeLoaderWithTuple(yaml.SafeLoader):
@@ -191,7 +191,8 @@ def run_folder(
 
         if first_chunk_time is not None:
             total_length = mixture.shape[1]
-            step = config.inference.chunk_size // config.inference.num_overlap
+            chunk_size, num_overlap = chunk_geometry(config)
+            step = chunk_size // num_overlap
             num_chunks = (total_length + step - 1) // step
             estimated_total_time = first_chunk_time * num_chunks
             print(f"Estimated total processing time for this track: {estimated_total_time:.2f} seconds")

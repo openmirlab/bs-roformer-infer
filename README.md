@@ -77,7 +77,7 @@ Also available as a preprint: [arXiv:2309.02612](https://arxiv.org/abs/2309.0261
 ## Scope
 
 **In scope**: inference (forward pass) with the BS-RoFormer architecture; a
-34-entry registry spanning multi-stem, 53-stem mega, four-stem, vocals, karaoke,
+35-entry registry spanning multi-stem, 53-stem mega, four-stem, vocals, karaoke,
 instrumental, and de-reverb
 checkpoints; automatic, manual, and configurable-directory checkpoint
 management with sha256 verification; a standalone download CLI.
@@ -152,7 +152,7 @@ Measured with the default SW model on an RTX 4090 (torch 2.9.1+cu128):
 
 Host RAM still grows with length, because the separated stems are returned in
 memory: about 11.7 GB at 30 minutes for six stems. Model families with
-deliberately fp32 regions (FNO, HyperACE, Large-Inst, Siamese) keep fp32 weights.
+deliberately fp32 regions (FNO, HyperACE, Large-Inst, Siamese, HT-RoFormer) keep fp32 weights.
 
 Inside each chunk, the time and frequency transformers process rows that never
 interact (one band, or one frame, per row). For input shapes listed in
@@ -241,6 +241,7 @@ print(DEFAULT_MODEL)  # "roformer-model-bs-roformer-sw-by-jarredou"
 | `roformer-model-bs-roformer-mvsep-mega-53-stems` | mega-stem | MVSep Mega 53-stem model by ZFTurbo; memory-heavy, upstream recommends at least 16GB VRAM |
 | `roformer-model-bs-roformer-musdb18hq-by-zfturbo` | four-stem | MUSDB18HQ 4-stem model from ZFTurbo's v1.0.12 release |
 | `roformer-model-bs-roformer-fno-instrumental-by-pcunwa` | instrumental | FNO instrumental checkpoint; uses a bundled minimal FNO1d mask-estimator variation |
+| `roformer-model-bs-roformer-drumsep-ht-by-sucial` | multi-stem | Drum separator: kick, snare, hihat, tom, cymbal, other (drums-only input); independent hybrid spectral/time-domain implementation, see below |
 | `roformer-model-bs-roformer-large-inst-by-pcunwa` | instrumental | Large-Inst instrumental checkpoint; adds four Transformer pairs inside the mask-estimator head |
 | `roformer-model-bs-roformer-hyperace-v2-instrumental-by-pcunwa` | instrumental | HyperACE v2 instrumental checkpoint; uses the HyperACE mask-estimator variation |
 | `roformer-model-bs-roformer-hyperace-v2-vocals-by-pcunwa` | vocals | HyperACE v2 vocals checkpoint; uses the HyperACE mask-estimator variation |
@@ -282,6 +283,16 @@ models load these variations automatically. The FNO variation is a bundled
 minimal FNO1d inference implementation, so installing this package does not pull
 in the full `neuraloperator` research framework. The Large-Inst variation adds
 four alternating time/frequency Transformer pairs before the mask MLP.
+
+The drum separator `roformer-model-bs-roformer-drumsep-ht-by-sucial` is a different
+architecture (HT-RoFormer: a spectral branch plus a time-domain U-Net with cross-attention
+bridges) and is selected by registry `variation = "ht_roformer"`, or `--model_type ht_roformer`
+with explicit paths. Its code in `bs_roformer/ht_roformer.py` is an independent implementation
+written to load the author's published weights; no code from the author's repository is
+included, and its output matches the author's reference bit for bit in the verified profile.
+Run it on drums-only audio; the chunk length (266240) must stay a multiple of 1024 and the
+model standardises the input itself, so do not add normalisation. The weights carry **no stated
+licence** and the author's README says they are **strictly prohibited for commercial use**.
 
 > As of the 2026-07-12 re-audit, all registry entries have a live download
 > URL (see the availability note in [What This Project Will NEVER Bundle](#what-this-project-will-never-bundle)).
@@ -368,6 +379,8 @@ these mirrors:
 | Vocals Revive V3e by unwa | `bs_roformer_vocals_revive_v3e_unwa.ckpt` (639,326,600 bytes) | <https://huggingface.co/Politrees/UVR_resources/resolve/main/models/Roformer/BandSplit/bs_roformer_revive_v3_by_unwa.ckpt> (hosted there without the trailing "e" — same file) | `1b0751b9a15c591407c3b77f08eb4ad3005e42e96051f3f2b39760f1130c467b` |
 | Large-Inst by pcunwa | `bs_large_v2_inst.ckpt` (238,214,371 bytes) | <https://huggingface.co/pcunwa/BS-Roformer-Large-Inst/resolve/main/bs_large_v2_inst.ckpt> | `09251ab8b5bb892414a6ab8aa80a1be30c17852d5e7f4e76943610de049e4bc4` |
 | Large-Inst by pcunwa (config) | `bs_large_v2_inst_config.yaml` (1,973 bytes) | <https://huggingface.co/pcunwa/BS-Roformer-Large-Inst/resolve/main/config.yaml> | `85d10906007df21ee48dbb86faa09205609274eb38ea224dce767e2844d0a934` |
+| Drumsep HT by Sucial | `drumsep_ht_roformer.ckpt` (746,878,931 bytes) | <https://huggingface.co/Sucial/drumsep-ht-roformer/resolve/717af2bab57222c354545bea8772961a4ade345b/drumsep_ht_roformer.ckpt> | `23e34eaffef9960df0ab7269aa219a80ddbd3acabf68c1cd868337dbe918b96f` |
+| Drumsep HT by Sucial (config) | `drumsep_ht_roformer.yaml` (3,255 bytes) | <https://huggingface.co/Sucial/drumsep-ht-roformer/resolve/717af2bab57222c354545bea8772961a4ade345b/drumsep_ht_roformer.yaml> | `36e0989c6c6b2c08ff4ffded033b721decf0afb2ff7abc3226a1c415546f31e5` |
 
 The Chorus/Male-Female-aufr33 config
 (`config_chorus_male_female_bs_roformer.yaml`) and the three Revive

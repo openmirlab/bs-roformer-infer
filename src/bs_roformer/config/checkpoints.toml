@@ -755,3 +755,26 @@ name = "bs_large_v2_inst_config.yaml"
 url = "https://huggingface.co/pcunwa/BS-Roformer-Large-Inst/resolve/main/config.yaml"
 sha256 = "85d10906007df21ee48dbb86faa09205609274eb38ea224dce767e2844d0a934"
 size = 1973
+
+[models.roformer-model-bs-roformer-drumsep-ht-by-sucial]
+name = "Roformer Model: BS Roformer | Drumsep HT by Sucial"
+category = "multi-stem"
+variation = "ht_roformer"
+license = "none-stated"
+provenance = "Sucial/drumsep-ht-roformer Hugging Face repository (no licence file; README says commercial use is prohibited)"
+source_revision = "717af2b"
+updated_at = "2026-12-18"
+
+[[models.roformer-model-bs-roformer-drumsep-ht-by-sucial.artifacts]]
+kind = "checkpoint"
+name = "drumsep_ht_roformer.ckpt"
+url = "https://huggingface.co/Sucial/drumsep-ht-roformer/resolve/717af2bab57222c354545bea8772961a4ade345b/drumsep_ht_roformer.ckpt"
+sha256 = "23e34eaffef9960df0ab7269aa219a80ddbd3acabf68c1cd868337dbe918b96f"
+size = 746878931
+
+[[models.roformer-model-bs-roformer-drumsep-ht-by-sucial.artifacts]]
+kind = "config"
+name = "drumsep_ht_roformer.yaml"
+url = "https://huggingface.co/Sucial/drumsep-ht-roformer/resolve/717af2bab57222c354545bea8772961a4ade345b/drumsep_ht_roformer.yaml"
+sha256 = "36e0989c6c6b2c08ff4ffded033b721decf0afb2ff7abc3226a1c415546f31e5"
+size = 3255

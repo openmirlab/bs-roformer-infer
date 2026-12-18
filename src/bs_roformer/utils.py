@@ -3,7 +3,8 @@
 get_model_from_config filters a raw training-config dict down to the keys BSRoformer's
 constructor actually accepts (training configs carry extra fields BSRoformer doesn't
 take) and converts list-typed params back to the tuples the type hints require.
-Architecture-affecting inference params such as ``mlp_expansion_factor`` and
+The hybrid drum architecture (HTRoformer) is built strictly: an unknown model key
+raises instead of being dropped. Architecture-affecting inference params such as ``mlp_expansion_factor`` and
 ``mask_estimator_variant`` must stay in this allowlist so downloaded checkpoints
 build the same tensor shapes they were trained with.
 demix_track splits long mixtures into overlapping chunks, applies a linear
@@ -14,7 +15,7 @@ Its autocast is scoped to CUDA explicitly: the old torch.cuda.amp.autocast() cal
 self-disabled off CUDA anyway, and keeping mixed precision away from the CPU and
 MPS paths stops the device choice from quietly changing numerical output.
 
-Reads: .bs_roformer.BSRoformer, torch, contextlib.nullcontext
+Reads: .bs_roformer.BSRoformer, .ht_roformer.HTRoformer, torch, contextlib.nullcontext
 """
 
 import time
@@ -35,7 +36,34 @@ def load_checkpoint_state(path, *, map_location="cpu"):
     return state
 
 
+# Every key an HTRoformer config may carry; anything else is rejected rather than dropped.
+_HT_ROFORMER_KEYS = {
+    'dim', 'depth', 'stereo', 'num_stems', 'heads', 'dim_head', 'time_transformer_depth',
+    'freq_transformer_depth', 'attn_dropout', 'ff_dropout', 'ff_mult', 'flash_attn',
+    'mask_estimator_depth', 'mlp_expansion_factor', 'use_shared_bias', 'freqs_per_bands',
+    'stft_n_fft', 'stft_hop_length', 'stft_win_length', 'stft_normalized', 'bridge_layers',
+    'time_channels', 'time_strides', 'time_kernel', 'output_mode', 'standardize_eps',
+}
+_HT_ROFORMER_TUPLE_KEYS = ('freqs_per_bands', 'bridge_layers', 'time_channels', 'time_strides')
+
+
+def _build_ht_roformer(config):
+    from .ht_roformer import HTRoformer
+    model_config = dict(config.model)
+    unknown = sorted(set(model_config) - _HT_ROFORMER_KEYS)
+    if unknown:
+        raise ValueError(f"unsupported HTRoformer config keys: {unknown}")
+    for key in _HT_ROFORMER_TUPLE_KEYS:
+        if key in model_config:
+            model_config[key] = tuple(model_config[key])
+    return HTRoformer(**model_config)
+
+
 def get_model_from_config(model_type, config, *, model_variation=None):
+    # The registry selects the hybrid architecture through variation = "ht_roformer";
+    # a hand-written config can select it with model_type "ht_roformer" instead.
+    if model_type == 'ht_roformer' or model_variation == 'ht_roformer':
+        return _build_ht_roformer(config)
     if model_type == 'bs_roformer':
         from . import BSRoformer
         model_config = dict(config.model)
@@ -82,7 +110,7 @@ def get_windowing_array(window_size, fade_size, device):
 
 # Model families with regions that deliberately run in fp32 inside autocast (e.g. fno.py);
 # storing their Linear weights in fp16 would change those regions, so they are left alone.
-_FP16_STORAGE_EXCLUDED_MODULES = ("fno", "hyperace", "hyperace_v1", "large_inst", "siamese")
+_FP16_STORAGE_EXCLUDED_MODULES = ("fno", "hyperace", "hyperace_v1", "large_inst", "siamese", "ht_roformer")
 
 
 # Row groups per Transformer input shape (rows, sequence, dim). Rows of a Transformer call are
@@ -146,7 +174,8 @@ def _apply_row_groups(model):
             module.forward = _row_grouped(module)
 
 
-def demix_track(config, model, mix, device, first_chunk_time=None):
+def chunk_geometry(config):
+    """(chunk_size, num_overlap) from a loaded config, tolerating upstream layout differences."""
     # chunk_size moved between config sections across upstream config versions.
     if hasattr(config.inference, "chunk_size"):
         C = config.inference.chunk_size
@@ -154,7 +183,19 @@ def demix_track(config, model, mix, device, first_chunk_time=None):
         C = config.audio.chunk_size
     else:
         C = 588800  # default chunk size
-    N = config.inference.num_overlap
+    # the hybrid drum model's config names the overlap count `overlap` instead of `num_overlap`
+    if hasattr(config.inference, "num_overlap"):
+        N = config.inference.num_overlap
+    else:
+        N = config.inference.overlap
+    return C, N
+
+
+def demix_track(config, model, mix, device, first_chunk_time=None):
+    C, N = chunk_geometry(config)
+    multiple = getattr(getattr(model, "module", model), "length_multiple", 1)
+    if C % multiple:
+        raise ValueError(f"chunk_size {C} must be a multiple of {multiple} for this model")
     step = C // N
     fade_size = C // 10
     border = C - step
