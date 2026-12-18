@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `load_checkpoint_state` unwraps full training checkpoints (`state`, `state_dict` or
+  `model_state_dict`) and strips `torch.compile` prefixes, as upstream ZFTurbo MSST does.
+- MrDense267 BS_Roformer_FNF2 (`model.ckpt` and `model_old.ckpt`, CC-BY-SA-4.0), which ship
+  as full training checkpoints; both strict-load and separate a 12 s excerpt on CUDA.
+
 ## [0.2.0] - 2026-12-18
 
 ### Distribution
