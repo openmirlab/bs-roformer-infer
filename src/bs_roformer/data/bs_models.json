@@ -289,6 +289,13 @@
       "checkpoint": "dereverb_room_anvuew_sdr_13.7432.ckpt",
       "config": "dereverb_room_anvuew.yaml",
       "category": "dereverb"
+    },
+    "roformer-model-bs-roformer-drumsep-ht-by-sucial": {
+      "name": "Roformer Model: BS Roformer | Drumsep HT by Sucial",
+      "checkpoint": "drumsep_ht_roformer.ckpt",
+      "config": "drumsep_ht_roformer.yaml",
+      "category": "multi-stem",
+      "variation": "ht_roformer"
     }
   }
 }

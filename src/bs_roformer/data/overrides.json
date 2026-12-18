@@ -46,7 +46,8 @@
     "BS_ResurrectioN.ckpt": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/melbandroformers/experimental/BS_ResurrectioN.ckpt",
     "model.ckpt": "https://huggingface.co/MrDense267/BS_Roformer_FNF2/resolve/e0c151b7056b05f7713d695229583cd470d76ed8/model.ckpt",
     "model_old.ckpt": "https://huggingface.co/MrDense267/BS_Roformer_FNF2/resolve/e0c151b7056b05f7713d695229583cd470d76ed8/model_old.ckpt",
-    "dereverb_room_anvuew_sdr_13.7432.ckpt": "https://huggingface.co/anvuew/dereverb_room/resolve/0b85f5b80b7f779b2dfe80f33a1b35b38af9376d/dereverb_room_anvuew_sdr_13.7432.ckpt"
+    "dereverb_room_anvuew_sdr_13.7432.ckpt": "https://huggingface.co/anvuew/dereverb_room/resolve/0b85f5b80b7f779b2dfe80f33a1b35b38af9376d/dereverb_room_anvuew_sdr_13.7432.ckpt",
+    "drumsep_ht_roformer.ckpt": "https://huggingface.co/Sucial/drumsep-ht-roformer/resolve/717af2bab57222c354545bea8772961a4ade345b/drumsep_ht_roformer.ckpt"
   },
   "configs": {
     "BS-Rofo-SW-Fixed.yaml": "https://huggingface.co/enerjazzer/BS-ROFO-SW-Fixed/resolve/main/BS-Rofo-SW-Fixed.yaml",
@@ -88,6 +89,7 @@
     "config_bs_roformer_ep_368_sdr_12.9628.yaml": "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/config_bs_roformer_ep_368_sdr_12.9628.yaml",
     "config_bs_roformer_ep_937_sdr_10.5309.yaml": "https://huggingface.co/Politrees/UVR_resources/resolve/929e057b81aa49bc2e6490bef8671f47b2c120f6/models/Roformer/BandSplit/config_bs_roformer_ep_937_sdr_10.5309.yaml",
     "config.yaml": "https://huggingface.co/MrDense267/BS_Roformer_FNF2/resolve/e0c151b7056b05f7713d695229583cd470d76ed8/config.yaml",
-    "dereverb_room_anvuew.yaml": "https://huggingface.co/anvuew/dereverb_room/resolve/0b85f5b80b7f779b2dfe80f33a1b35b38af9376d/dereverb_room_anvuew.yaml"
+    "dereverb_room_anvuew.yaml": "https://huggingface.co/anvuew/dereverb_room/resolve/0b85f5b80b7f779b2dfe80f33a1b35b38af9376d/dereverb_room_anvuew.yaml",
+    "drumsep_ht_roformer.yaml": "https://huggingface.co/Sucial/drumsep-ht-roformer/resolve/717af2bab57222c354545bea8772961a4ade345b/drumsep_ht_roformer.yaml"
   }
 }

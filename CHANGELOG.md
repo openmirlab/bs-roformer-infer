@@ -23,6 +23,25 @@
   own and the results are stacked back (identical channels run once), matching a
   per-channel run of upstream MSST, which only accepts mono input for such models.
 - anvuew `dereverb_room` (GPL-3.0), a mono vocal room-reverb remover.
+- `roformer-model-bs-roformer-drumsep-ht-by-sucial`: Sucial's HT-RoFormer drum
+  separator (kick, snare, hihat, tom, cymbal, other), supported by a new,
+  independent `bs_roformer.ht_roformer.HTRoformer` (a BS-RoFormer spectral branch
+  plus a time-domain U-Net joined by cross-attention bridges). No author code is
+  included: the author's repository states no licence, so the model was written from
+  the architecture and only its state_dict key names are shared. Selected by registry
+  `variation = "ht_roformer"` or `--model_type ht_roformer`; unknown model keys raise
+  instead of being dropped. Pinned to Hugging Face commit `717af2b`; the weights
+  carry no stated licence and the author's README prohibits commercial use.
+  Output is bit-identical to the author's reference implementation on CPU fp32,
+  CUDA fp32 and CUDA autocast (RTX 4090, torch 2.9.1+cu128); see CLAUDE.md.
+- This model uses its author's whole-track chunking, owned by `HTRoformer.separate_track`
+  (`demix_track` delegates to it): chunks every `chunk // overlap` with the last one flush to
+  the end, linear fades on interior boundaries only, no reflect padding of the borders. The
+  stock MSST path differs at the clip edges and joins (about 12-27 dB SNR per stem on a 30 s
+  clip), while this path is bit-identical to the author's pipeline (CPU fp32, CUDA autocast).
+  Every other model keeps the unchanged MSST path.
+- The chunk length must be a multiple of 1024 for this model; `demix_track` checks
+  it, and reads the overlap count from `inference.overlap` when `num_overlap` is absent.
 
 ## [0.2.0] - 2026-12-18
 

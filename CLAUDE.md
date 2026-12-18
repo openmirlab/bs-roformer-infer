@@ -29,7 +29,7 @@ Given an input folder of WAV files, it produces separated stems (vocals,
 drums, bass, guitar, piano, other) plus an `*_instrumental.wav` per track.
 See README.md for the public API, CLI, and full model registry.
 
-**In scope**: inference (forward pass) only; a 34-entry registry
+**In scope**: inference (forward pass) only; a 35-entry registry
 (`src/bs_roformer/config/checkpoints.toml`) spanning multi-stem, 53-stem mega,
 four-stem, vocals, karaoke, instrumental, and de-reverb checkpoints; sha256-verified auto-download with a
 configurable-dir UX contract (explicit arg > `$BS_ROFORMER_MODELS_PATH` >
@@ -63,6 +63,21 @@ Bundle").
   used by pcunwa's `bs_large_v2_inst.ckpt`. The RoFormer trunk remains in
   `bs_roformer.py`; this module owns the four extra time/frequency Transformer
   pairs inserted before the mask MLP.
+- `src/bs_roformer/ht_roformer.py` -- `HTRoformer`, the independent hybrid
+  spectral/time-domain drum model for Sucial's `drumsep-ht-roformer` weights
+  (registry `variation = "ht_roformer"`, or `model_type = "ht_roformer"`). Own code
+  written from the architecture: the author's repo has no licence, so never paste
+  from it; key names match the checkpoint only so it loads strictly. It reuses
+  `Attention`, `FeedForward`, `BandSplit`, `MaskEstimator`, `RMSNorm`; its own
+  `AxialStack`, `DefaultDispatchAttend` and `FullPrecisionRotary` exist because the
+  stock blocks round differently (operand order, pinned SDPA kernel, fp16 rotary
+  phases) and bit-parity with the reference was the goal. Chunks must be a
+  multiple of 1024; the model standardises input itself (no `normalize`).
+  `HTRoformer.separate_track` reproduces the author's whole-track chunking (step =
+  chunk // overlap, last chunk flush to the end, fades on interior boundaries only,
+  no reflect border padding); `demix_track` delegates to any model defining
+  `separate_track`, so only this family leaves the MSST path (kept byte for byte for
+  all others). The MSST path differs from the author's pipeline at edges and joins.
 - `backbone_variant = "value_residual"` enables the experimental learned
   value-residual trunk; standard models keep their original state layout.
 - `src/bs_roformer/model_registry.py` -- `BSModel` + `MODEL_REGISTRY`,
@@ -109,7 +124,7 @@ Bundle").
 
 ## Weights hosting (org constitution article 4)
 
-All 47 registry models download from third-party hosts at runtime; none are
+All 48 registry models download from third-party hosts at runtime; none are
 committed to this repo. Provenance has moved twice already, both discovered
 by outage rather than announcement:
 
@@ -151,6 +166,12 @@ by outage rather than announcement:
    The three new architecture-specific checkpoints strict-loaded on 2026-07-31.
    Siamese and Value Residual use trunk implementations rather than mask heads.
 
+7. Sucial's drum separator (HT-RoFormer) is a separate architecture, implemented
+   independently in `ht_roformer.py` and selected with `variation = "ht_roformer"`.
+   License is `none-stated` (README says no commercial use); URLs are pinned to
+   Hugging Face commit `717af2b`. Category `multi-stem` is the closest existing one;
+   its six stems are kick, snare, hihat, tom, cymbal, other (order from the config).
+
 `config/checkpoints.toml` is the single patch point for a future re-host; it
 does not require a code change. See README's "What This Project Will NEVER
 Bundle" for the user-facing contract (auto-download, manual path, sha256
@@ -185,6 +206,24 @@ Development below). Test files:
   tools/check_weights_liveness.py` directly.
 - `tests/test_pcunwa_coverage.py` -- locks the 16-checkpoint pcunwa inventory
   and its architecture variation metadata.
+- `tests/test_ht_roformer.py` -- tiny random-weight HTRoformer checks (shapes,
+  strict state_dict round-trip, shared biases, config selection, demix path).
+- `tests/test_ht_roformer_golden.py` -- `realweights`: sha256 digests of the real
+  checkpoint's output on a 16384-sample deterministic input (fp32 and CUDA
+  autocast), recorded after proving bit-equality with the author's reference
+  (needs the checkpoint in `~/.cache/bs-roformer-infer/<slug>/`, CUDA, and the
+  recorded RTX 4090 / torch 2.9.1+cu128 profile; otherwise skips). Run:
+  `pytest -m realweights tests/test_ht_roformer_golden.py`.
+- Reference parity (2026-12-18, RTX 4090, torch 2.9.1+cu128, one 266240-sample
+  chunk of real stereo audio): `torch.equal` is True against the author's
+  `HybridTransformerRoFormer` for CPU fp32, CUDA fp32 and CUDA autocast, max abs
+  difference 0.0, with weights frozen as `prepare_model_for_inference` does. Against
+  the reference left un-frozen on CPU the max abs difference is 4.5e-7 -- that is the
+  reference differing from itself (requires_grad changes matmul folding), not our code.
+  Whole 30 s clip through `BSRoformerSession` vs the author's pipeline (their helpers,
+  float output): bit-identical on CPU fp32 and CUDA autocast. Pitfall found on the way:
+  `run_folder` passes an interleaved (transposed) tensor and the model's rounding
+  depends on layout, hence `mix.contiguous()` in `separate_track`.
 - `tools/probe_pcunwa_models.py` -- downloads, strict-loads, and optionally runs
   a short forward pass for the pcunwa inventory.
 
