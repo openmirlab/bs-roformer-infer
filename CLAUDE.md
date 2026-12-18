@@ -234,3 +234,14 @@ Install the current source from `https://github.com/openmirlab/bs-roformer-infer
 - Known pre-existing failure, unrelated to this change: `leap-xe-vocals-by-pcunwa`
   (chunk_size 881559) raises a size mismatch in `demix_track` on main as well.
 
+## Row groups (2026-12-18, issue 11)
+
+- Transformer rows are independent, so `_row_grouped` runs them in groups when the
+  input shape `(rows, sequence, dim)` is in `VERIFIED_ROW_GROUPS`. Bit-identity depends
+  on the kernels chosen per group shape: for SW only 3 groups (time) and 1/3/4/5/9/10/11
+  (frequency) were exact; chunk 485100 MelBand-style shapes had no exact count. Add a
+  shape only after `tests/test_row_groups.py`-style equality on the recorded stack.
+- Verified: realweights golden bit-exact; SW identical at 9 edge lengths and a 5-minute
+  song; leap-xe identical on a 5-minute song; interleaved idle-GPU A/B (3 rounds) faster
+  every round. `test_memory_length` fails without row groups (2.15 GB > 1.5 GB).
+
