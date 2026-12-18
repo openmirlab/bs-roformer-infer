@@ -8,6 +8,15 @@
 
 ## Unreleased
 
+### Fixed
+
+- `BSRoformer.forward` passes `length=` to `torch.istft`, as current upstream
+  (ZFTurbo MSST) does. Models whose `chunk_size` is not a multiple of the STFT hop
+  no longer crash in `demix_track`; `leap-xe-vocals-by-pcunwa` (881559) now
+  separates. For hop-aligned chunk sizes, including every default, outputs are
+  unchanged. A direct `model(x)` call on a non-aligned length now returns the input
+  length instead of truncating; the samples it used to return are unchanged.
+
 ### Changed
 
 - GPU memory no longer grows with input length: `demix_track` keeps the mixture,
