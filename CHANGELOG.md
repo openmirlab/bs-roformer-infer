@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.3.0] - 2026-12-19
 
 ### Added
 
@@ -42,6 +42,15 @@
   Every other model keeps the unchanged MSST path.
 - The chunk length must be a multiple of 1024 for this model; `demix_track` checks
   it, and reads the overlap count from `inference.overlap` when `num_overlap` is absent.
+
+- `roformer-model-bs-roformer-mini-v2-5-46m-by-hidolen`: HiDolen's Mini-BS-RoFormer V2.5
+  (46.2M; bass, drums, other, vocals), supported by a new, independent
+  `bs_roformer.mini_bs_roformer.MiniBSRoformer` (grouped-query attention, register tokens,
+  learned time compression, probe pooling). Selected by registry `variation = "mini"`; it
+  separates whole tracks with the authors' own chunking (`separate_whole_track`), because
+  its stems depend on where chunks fall. Bit-identical to the authors' reference model on
+  CPU fp32 and CUDA bf16; contains none of the authors' code. Reading its `.safetensors`
+  weights needs the new optional `[mini]` extra. The weights are CC BY-NC 4.0.
 
 ## [0.2.0] - 2026-12-18
 
